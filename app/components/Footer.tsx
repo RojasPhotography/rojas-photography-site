@@ -279,6 +279,11 @@ export default function Footer() {
             Corporate Headshots in Modesto, Stockton, Fresno, Turlock,
             Sacramento &amp; the East Bay. All rights reserved.
           </p>
+          <p className="mt-3">
+            <Link href="/privacy-policy" className="hover:text-[var(--color-primary-light)] transition-colors underline">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
