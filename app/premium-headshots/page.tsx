@@ -491,7 +491,7 @@ export default function PremiumHeadshotsPage() {
         <section className="py-20 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="booking-heading">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 id="booking-heading" className="text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Book Your Signature Studio Session</h2>
+              <h2 id="booking-heading" className="scroll-mt-28 text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Book Your Signature Studio Session</h2>
               <p className="text-lg text-center text-[var(--color-text-body)] mb-8">Pick a date and time below. Here&apos;s what you&apos;re booking:</p>
             </SectionReveal>
             {/* Last questions answered right where people commit (visitors often jump straight here) */}
