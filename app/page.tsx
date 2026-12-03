@@ -72,20 +72,20 @@ const homeFaqs = [
   },
   {
     question: 'How much does a professional headshot cost in Modesto?',
-    answer: 'Signature Headshots in our studio are $150 for the session, plus $150 per image you select. There is no minimum — you only pay for the photos you love. If you would rather we come to you, Signature sessions at your office start at $300 locally, plus $150 per image. On-site team photography is $150 per person with no minimum, and a headshot booth for events starts at a flat $2,500 for a half day with unlimited attendees.',
+    answer: 'Signature Headshots in our studio are $150 for the session, plus $150 per image you select. There is no minimum — you only pay for the photos you love. If you would rather we come to you, Signature sessions at your office start at $300 locally, plus $150 per image. Team Headshot Days are $150 per person with no minimum, and a headshot booth for events starts at a flat $2,500 for a half day with unlimited attendees. Event coverage and video are quoted to the project, with one clear number within 24 hours.',
   },
   {
-    question: 'What is the difference between a headshot booth and on-site photography?',
-    answer: 'A headshot booth is a flat-rate, high-volume service — ideal for expos, conferences, and company events where the goal is photographing everyone who steps up. On-site photography is $150 per person, where we spend dedicated time with each individual, providing personal coaching on posing and expression. Both involve us coming to your location with professional equipment.',
-  },
+    question: 'Do I need Signature Headshots or a Team Headshot Day?',
+    answer: 'Signature Headshots are for one person, or a few partners: a one-on-one session in our Modesto studio or at your office, with unlimited outfits and hand-finished retouching. A Team Headshot Day is for a whole team, department or firm: we bring the studio to your office, coach everyone, and deliver one consistent look with a same-day gallery for $150 per person. Hosting a conference or expo? A headshot booth photographs every attendee who steps up for one flat rate.',
+
   {
     question: 'How quickly will I receive my photos?',
-    answer: 'For studio sessions, you review, choose, and purchase your favorite images with us before you leave; the edited finals arrive in your inbox within 48 hours. On-site team photography is delivered the same day. For corporate events with SpotMyPhotos live delivery (full-day bookings), guests can access their photos in real time during the event.',
+    answer: 'For Signature Headshots, you review, choose, and purchase your favorite images with us before you leave; the edited finals arrive in your inbox within 48 hours. Team Headshot Days are delivered the same day. For corporate events with SpotMyPhotos live delivery (full-day bookings), guests can access their photos in real time during the event.',
   },
   {
-    question: 'What should I wear to a headshot session?',
-    answer: 'We send every client a preparation guide before their session with specific wardrobe recommendations. Generally, solid colors and professional attire photograph best. Bring multiple outfits — sessions include unlimited wardrobe changes at no extra charge. We guide you through everything in real time so you never have to guess.',
-  },
+    question: 'Do you do both photography and video?',
+    answer: 'Yes. The same team, led by Alfonso and Niomi, handles both: headshots, event and conference photography, and corporate video including brand and story films, client testimonials, event video coverage and social media reels, with FAA Part 107 certified drone footage when the story calls for it. Because your photos and video come from one team, everything looks like the same company.',
+
 ];
 
 export default function HomePage() {
