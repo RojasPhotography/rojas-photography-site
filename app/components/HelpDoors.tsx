@@ -7,11 +7,11 @@ import Image from 'next/image';
 // "What can we help with?" Four equal photo doors. Each card is the whole button: one decision, one click.
 const doors = [
   {
-    href: '/premium-headshots#booking-heading',
+    href: '/premium-headshots',
     who: 'For you',
     title: 'A headshot for me',
     line: 'Signature Headshots, in our studio or at your office.',
-    go: 'Book a session',
+    go: 'See Signature Headshots',
     img: '/images/headshots/headshot-executive-ceo.jpg',
     pos: '48% 25%',
     alt: 'Signature studio headshot of an executive in red on a dark backdrop',
