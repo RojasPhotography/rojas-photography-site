@@ -11,9 +11,8 @@ const serviceGroups = [
     label: 'Headshots',
     tagline: 'For you, or for your whole team',
     items: [
-      { href: '/headshots', label: 'Headshots: studio or on-site?' },
-      { href: '/premium-headshots', label: 'Signature Studio Session · For You' },
-      { href: '/on-site-photography', label: 'Team Headshot Day · At Your Office' },
+      { href: '/premium-headshots', label: 'Signature Headshots · For You' },
+      { href: '/on-site-photography', label: 'Team Headshot Days · For Your Team' },
       { href: '/annual-headshot-programs', label: 'Annual Headshot Programs' },
     ],
   },

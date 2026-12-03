@@ -18,7 +18,7 @@ const faqs = [
   {
     question: 'How much do professional headshots cost in Modesto?',
     answer:
-      'Rojas Photography professional headshot sessions are priced at $150 for the session fee, plus $150 per image you select. This transparent, flexible pricing means you only pay for the photos you love with no package minimums or surprise costs. You choose and purchase your favorites in the studio; your professionally edited images arrive in your inbox within 48 hours, ready for LinkedIn, your website, and business marketing materials.',
+      'Rojas Photography professional headshot sessions are priced at $150 for the session fee, plus $150 per image you select. This transparent, flexible pricing means you only pay for the photos you love with no package minimums or surprise costs. Prefer we come to you? Signature sessions at your office start at $300 locally, plus $150 per image. You choose and purchase your favorites in the studio; your professionally edited images arrive in your inbox within 48 hours, ready for LinkedIn, your website, and business marketing materials.',
   },
   {
     question: 'What should I wear for corporate headshot photos?',
@@ -89,13 +89,13 @@ export default function PremiumHeadshotsPage() {
         <div className="max-w-7xl mx-auto px-8 py-14 md:py-20 grid lg:grid-cols-2 gap-14 items-center text-white">
           <div>
             <p className="text-[var(--color-primary-light)] font-semibold text-xs md:text-sm tracking-[0.22em] mb-6 uppercase">
-              Premium Corporate Headshots | Modesto, CA
+              Signature Headshots · Premium Corporate Headshots in Modesto, CA
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl mb-6 leading-[1.05] tracking-[-0.01em]">
               Professional Headshots Shouldn&apos;t Feel Awkward.
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-10 max-w-xl leading-relaxed">
-              Most professionals feel camera-shy or don&apos;t know how to pose. Our guided headshot sessions in Modesto include real-time coaching so you feel confident, look natural, and walk away with a headshot that builds credibility.
+              Most professionals feel camera-shy or don&apos;t know how to pose. Signature Headshots are one-on-one sessions with real-time coaching, in our Modesto studio or at your office, so you feel confident, look natural, and walk away with a headshot that builds credibility.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -491,7 +491,7 @@ export default function PremiumHeadshotsPage() {
         <section className="py-20 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="booking-heading">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 id="booking-heading" className="scroll-mt-28 text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Book Your Signature Studio Session</h2>
+              <h2 id="booking-heading" className="scroll-mt-28 text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Book Signature Headshots in Our Studio</h2>
               <p className="text-lg text-center text-[var(--color-text-body)] mb-8">Pick a date and time below. Here&apos;s what you&apos;re booking:</p>
             </SectionReveal>
             {/* Last questions answered right where people commit (visitors often jump straight here) */}
@@ -507,6 +507,10 @@ export default function PremiumHeadshotsPage() {
                 </li>
               ))}
             </ul>
+            <p className="text-center text-[var(--color-text-body)] -mt-6 mb-12">
+              Rather we come to you? Signature sessions at your office start at $300 locally, plus $150 per image.{' '}
+              <Link href="/contact-quote" className="text-[var(--color-primary)] font-semibold underline">Plan it with us</Link>.
+            </p>
 
             <div className="flex justify-center">
               <BookingScheduler height={750} />

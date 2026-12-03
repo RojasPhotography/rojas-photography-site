@@ -422,7 +422,7 @@ export default function OnSitePhotographyPage() {
             <ContactFormEmbed />
             <p className="text-center text-[var(--color-text-muted)] text-sm mt-6">
               Booking just for yourself?{' '}
-              <Link href="/premium-headshots#booking-heading" className="text-[var(--color-primary)] underline">Book a Signature Studio Session instead</Link>.
+              <Link href="/premium-headshots#booking-heading" className="text-[var(--color-primary)] underline">Book Signature Headshots instead</Link>.
             </p>
           </div>
         </section>

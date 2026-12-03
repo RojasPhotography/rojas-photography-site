@@ -53,7 +53,7 @@ const portfolio: { src: string; alt: string; pos: string }[] = [
   { src: '/images/Move Staff Group 9.jpg', alt: 'On-site team photography Modesto - corporate group headshots', pos: '50% 35%' },
   { src: '/images/work/cla-annual-meeting-2026/cla-annual-meeting-speaker-laughing.jpg', alt: 'Conference photography California - speaker on stage at the CLA Annual Meeting San Diego', pos: '50% 35%' },
   { src: '/images/BBSI-Corp-Video.jpg', alt: 'Corporate video production Modesto - behind the scenes with BBSI', pos: '50% 40%' },
-  { src: '/images/headshots/headshot-executive-02.jpg', alt: 'Executive headshot Modesto CA - Signature Studio Session', pos: '55% 30%' },
+  { src: '/images/headshots/headshot-executive-02.jpg', alt: 'Executive headshot Modesto CA - Signature Headshots', pos: '55% 30%' },
 ];
 
 // One list feeds both the visible FAQ and the FAQPage schema, so they can't drift apart.
@@ -72,7 +72,7 @@ const homeFaqs = [
   },
   {
     question: 'How much does a professional headshot cost in Modesto?',
-    answer: 'Our studio headshot sessions are $150 for the session, plus $150 per image you select. There is no minimum — you only pay for the photos you love. On-site team photography is $150 per person with no minimum, and a headshot booth for events starts at a flat $2,500 for a half day with unlimited attendees.',
+    answer: 'Signature Headshots in our studio are $150 for the session, plus $150 per image you select. There is no minimum — you only pay for the photos you love. If you would rather we come to you, Signature sessions at your office start at $300 locally, plus $150 per image. On-site team photography is $150 per person with no minimum, and a headshot booth for events starts at a flat $2,500 for a half day with unlimited attendees.',
   },
   {
     question: 'What is the difference between a headshot booth and on-site photography?',
@@ -260,7 +260,7 @@ export default function HomePage() {
             </SectionReveal>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { n: '1', t: 'Tell us what you need', d: 'Book a Signature Studio Session online in minutes, or plan a team day, event or video with us. We reply within 24 hours with one clear number.' },
+                { n: '1', t: 'Tell us what you need', d: 'Book Signature Headshots online in minutes, or plan a team day, event or video with us. We reply within 24 hours with one clear number.' },
                 { n: '2', t: 'We handle the day', d: 'Led by Alfonso and Niomi, with our team when the day calls for it — coaching each person, covering every room, building the schedule around your people, not ours.' },
                 { n: '3', t: 'Delivered fast', d: 'Studio finals in your inbox within 48 hours. Team days and booths: same-day galleries. Events: live delivery while the room is still buzzing.' },
               ].map((s) => (
