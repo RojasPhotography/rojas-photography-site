@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { Briefcase, Repeat, Aperture } from 'lucide-react';
 import SectionReveal from './components/SectionReveal';
 import LogoMarquee from './components/LogoMarquee';
 import ParallaxBand from './components/ParallaxBand';
@@ -45,27 +44,10 @@ export const metadata: Metadata = {
 };
 
 const otherServices = [
-  {
-    href: '/headshot-booth',
-    name: 'Headshot Booth',
-    cta: 'See the headshot booth',
-    icon: Aperture,
-    desc: 'A flat-rate headshot station for conferences, expos, and company events — unlimited attendees, same-day gallery.',
-  },
-  {
-    href: '/annual-headshot-programs',
-    name: 'Annual Headshot Programs',
-    cta: 'See annual programs',
-    icon: Repeat,
-    desc: 'Recurring team days plus pay-as-you-go new-hire sessions, so your whole roster stays current.',
-  },
-  {
-    href: '/commercial',
-    name: 'Commercial Photography',
-    cta: 'See commercial photography',
-    icon: Briefcase,
-    desc: 'Brand imagery for your website and marketing — products, spaces, and people.',
-  },
+  { href: '/headshot-booth', name: 'Headshot Booth', desc: 'A flat-rate headshot station for conferences, expos and company events.' },
+  { href: '/annual-headshot-programs', name: 'Annual Headshot Programs', desc: 'Recurring team days plus new-hire sessions, so your roster stays current.' },
+  { href: '/conference-photography', name: 'Conference Photography', desc: 'Multi-day conferences and annual meetings, statewide.' },
+  { href: '/commercial', name: 'Commercial Photography', desc: 'Brand imagery for your website and marketing.' },
 ];
 
 // The homepage's service lanes: each one starts from the client's situation, then what we do, then the result.
@@ -156,7 +138,7 @@ const moments: {
     img: '/images/headshots/headshot-attorney-02.jpg',
     alt: 'Professional studio headshot of an attorney at the Rojas Photography studio in Modesto',
     pos: '50% 16%',
-    eyebrow: 'Signature Executive Headshots · Modesto Studio',
+    eyebrow: 'Signature Studio Session · Modesto',
     situation: 'When you’re the face of the company',
     body: (
       <>
@@ -178,26 +160,11 @@ const moments: {
   },
 ];
 
-const portfolio: { src: string; alt: string; pos: string; wide?: boolean }[] = [
-  { src: '/images/headshots/headshot-attorney-07.jpg', alt: 'Lawyer headshot Modesto CA - Professional legal photography', pos: '55% 30%' },
-  { src: '/images/headshots/headshot-executive-02.jpg', alt: 'Executive headshot Modesto CA - Corporate leadership photography', pos: '55% 30%' },
-  { src: '/images/headshots/headshot-attorney-08.jpg', alt: 'Attorney headshot Modesto - Central Valley law firm photography', pos: '50% 32%' },
-  { src: '/images/headshots/headshot-healthcare-executive-01.jpg', alt: 'Healthcare executive headshot Modesto - Professional medical photography', pos: '40% 28%' },
-  { src: '/images/headshots/headshot-ceo-nutrition-01.jpg', alt: 'CEO headshot Modesto CA - Smiling executive in pink blazer on gray backdrop', pos: '49% 30%' },
-  { src: '/images/headshots/headshot-attorney-11.jpg', alt: 'Lawyer headshot Modesto - Modern attorney portrait photography', pos: '58% 32%' },
+const portfolio: { src: string; alt: string; pos: string }[] = [
+  { src: '/images/Move Staff Group 9.jpg', alt: 'On-site team photography Modesto - corporate group headshots', pos: '50% 35%' },
   { src: '/images/work/cla-annual-meeting-2026/cla-annual-meeting-speaker-laughing.jpg', alt: 'Conference photography California - speaker on stage at the CLA Annual Meeting San Diego', pos: '50% 35%' },
-  { src: '/images/events/gallery/united-way-gala-guests.jpg', alt: 'Corporate event photography Modesto - United Way gala guests', pos: '50% 40%' },
   { src: '/images/BBSI-Corp-Video.jpg', alt: 'Corporate video production Modesto - behind the scenes with BBSI', pos: '50% 40%' },
-  { src: '/images/Move Staff Group 9.jpg', alt: 'On-site team photography Modesto - Corporate group headshots', pos: '50% 35%', wide: true },
-  { src: '/images/headshots/headshot-finance-ceo.jpg', alt: 'Finance CEO headshot Modesto - Executive financial photography', pos: '50% 25%' },
-  { src: '/images/headshots/headshot-cpa-finance-01.jpg', alt: 'CPA finance professional headshot Modesto - Accounting photography', pos: '50% 25%' },
-  { src: '/images/headshots/headshot-comcast-executive.jpg', alt: 'Comcast executive headshot Modesto - Premium corporate photography', pos: '60% 30%' },
-  { src: '/images/headshots/headshot-sales-manager-01.jpg', alt: 'Sales manager headshot Modesto - Professional business photography', pos: '50% 25%' },
-  { src: '/images/headshots/headshot-mortgage-lender-01.jpg', alt: 'Mortgage lender headshot Modesto - Financial professional photography', pos: '50% 25%' },
-  { src: '/images/headshots/headshot-financial-advisor-01.jpg', alt: 'Financial advisor headshot Modesto - Professional business photography', pos: '50% 28%' },
-  { src: '/images/headshots/headshot-executive.jpg', alt: 'Executive headshot Modesto CA - Corporate business photography', pos: '50% 28%' },
-  { src: '/images/headshots/headshot-realestate-agent.jpg', alt: 'Real estate agent headshot Modesto - Professional realtor photography', pos: '50% 28%' },
-  { src: '/images/headshots/headshot-mortgage-lender-02.jpg', alt: 'Mortgage professional headshot Modesto - Financial services photography', pos: '50% 26%' },
+  { src: '/images/headshots/headshot-executive-02.jpg', alt: 'Executive headshot Modesto CA - Signature Studio Session', pos: '55% 30%' },
 ];
 
 // One list feeds both the visible FAQ and the FAQPage schema, so they can't drift apart.
@@ -352,7 +319,7 @@ export default function HomePage() {
             </SectionReveal>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { n: '1', t: 'Tell us what you need', d: 'Book a studio session online, or request a quote for team days, events, conferences, or video. We reply within 24 hours with one clear number.' },
+                { n: '1', t: 'Tell us what you need', d: 'Book a Signature Studio Session online in minutes, or plan a team day, event or video with us. We reply within 24 hours with one clear number.' },
                 { n: '2', t: 'We handle the day', d: 'Led by Alfonso and Niomi, with our team when the day calls for it — coaching each person, covering every room, building the schedule around your people, not ours.' },
                 { n: '3', t: 'Delivered fast', d: 'Studio finals in your inbox within 48 hours. Team days and booths: same-day galleries. Events: live delivery while the room is still buzzing.' },
               ].map((s) => (
@@ -448,18 +415,18 @@ export default function HomePage() {
                   The Rojas Look
                 </h2>
                 <p className="text-[var(--color-text-muted)] text-lg max-w-2xl mx-auto">
-                  Executives, teams, conferences, and events from Modesto to San Diego — every one of them at their best
+                  Teams, conferences, video and executives, from Modesto to San Diego
                 </p>
               </div>
             </SectionReveal>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[220px] md:auto-rows-[280px]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[220px] md:auto-rows-[300px]">
               {portfolio.map((t) => (
-                <SectionReveal key={t.src} className={`img-hover-zoom rounded-xl overflow-hidden relative ${t.wide ? 'col-span-2' : ''}`}>
+                <SectionReveal key={t.src} className="img-hover-zoom rounded-xl overflow-hidden relative">
                   <Image
                     src={t.src}
                     alt={t.alt}
                     fill
-                    sizes={t.wide ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'}
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover"
                     style={{ objectPosition: t.pos }}
                   />
@@ -469,51 +436,22 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Beyond Headshots — other services, brand-green cards */}
-        <section id="beyond-headshots" className="py-16 md:py-20 px-8 bg-[var(--color-bg-warm)]">
-          <div className="max-w-6xl mx-auto">
-            <SectionReveal>
-              <div className="text-center mb-12">
-                <h2 className="text-2xl md:text-3xl text-[var(--color-text-dark)] mb-3">
-                  Rounding Out the Lineup
-                </h2>
-                <p className="text-[var(--color-text-muted)] max-w-2xl mx-auto">
-                  The programs and formats that keep a company&apos;s image current year-round.
-                </p>
-              </div>
-            </SectionReveal>
-            <div className="grid sm:grid-cols-3 gap-5">
+        {/* Also from Rojas: the rest of the lineup as a slim row of links */}
+        <section id="beyond-headshots" className="py-12 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="also-heading">
+          <div className="max-w-5xl mx-auto text-center">
+            <h2 id="also-heading" className="text-xl md:text-2xl text-[var(--color-text-dark)] mb-6">Also from Rojas</h2>
+            <ul className="flex flex-wrap justify-center gap-3">
               {otherServices.map((s) => (
-                <SectionReveal key={s.href}>
-                  <Link
-                    href={s.href}
-                                        className="group relative flex h-[280px] flex-col justify-between rounded-xl p-7 transition-all hover:shadow-2xl hover:-translate-y-1"
-                    style={{
-                      background:
-                        'radial-gradient(120% 80% at 85% -10%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)',
-                    }}
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10">
-                      <s.icon className="text-[var(--color-primary-light)]" size={22} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl text-white mb-2">{s.name}</h3>
-                      <p className="text-white/80 text-sm leading-snug mb-4">{s.desc}</p>
-                      <span className="text-[var(--color-primary-light)] text-sm font-semibold group-hover:underline">
-                        {s.cta} →
-                      </span>
-                    </div>
+                <li key={s.href}>
+                  <Link href={s.href} title={s.desc} className="inline-block rounded-full border border-gray-300 bg-white px-5 py-3 text-[var(--color-text-dark)] font-medium hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors">
+                    {s.name}
                   </Link>
-                </SectionReveal>
+                </li>
               ))}
-            </div>
-            <SectionReveal>
-              <p className="mt-12 text-center text-[var(--color-text-body)]">
-                Planning a conference or annual meeting? See our <Link href="/conference-photography" className="text-[var(--color-primary)] font-semibold hover:underline">conference photography across the Central Valley, Sacramento and statewide</Link>.
-                <br className="hidden md:block" />
-                Larger or custom project? <Link href="/contact-quote" className="text-[var(--color-primary)] font-semibold hover:underline">Plan it with us →</Link>
-              </p>
-            </SectionReveal>
+            </ul>
+            <p className="mt-6 text-[var(--color-text-body)]">
+              Larger or custom project? <Link href="/contact-quote" className="text-[var(--color-primary)] font-semibold hover:underline">Plan it with us →</Link>
+            </p>
           </div>
         </section>
 

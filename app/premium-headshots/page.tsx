@@ -491,9 +491,22 @@ export default function PremiumHeadshotsPage() {
         <section className="py-20 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="booking-heading">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 id="booking-heading" className="text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Schedule Your Session</h2>
-              <p className="text-lg text-center text-[var(--color-text-body)] mb-16">Select your preferred date and time below to book your premium headshot session.</p>
+              <h2 id="booking-heading" className="text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Book Your Signature Studio Session</h2>
+              <p className="text-lg text-center text-[var(--color-text-body)] mb-8">Pick a date and time below. Here&apos;s what you&apos;re booking:</p>
             </SectionReveal>
+            {/* Last questions answered right where people commit (visitors often jump straight here) */}
+            <ul className="max-w-3xl mx-auto grid sm:grid-cols-3 gap-4 mb-12 text-[var(--color-text-body)]">
+              {[
+                { t: '$150 session', d: 'Plus $150 per finished image you choose. No minimum.' },
+                { t: 'Choose before you leave', d: 'Pick your favorites with us; edited finals in your inbox within 48 hours.' },
+                { t: 'A prep guide after you book', d: 'What to wear and what to expect, so you walk in ready.' },
+              ].map((i) => (
+                <li key={i.t} className="bg-white rounded-xl p-5 border border-gray-100">
+                  <p className="font-semibold text-[var(--color-text-dark)] mb-1">{i.t}</p>
+                  <p className="text-sm leading-relaxed">{i.d}</p>
+                </li>
+              ))}
+            </ul>
 
             <div className="flex justify-center">
               <BookingScheduler height={750} />

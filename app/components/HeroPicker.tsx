@@ -87,39 +87,49 @@ export default function HeroPicker() {
           </div>
         </div>
 
-        <div className="hero-rise flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6" style={{ animationDelay: '0.45s' }}>
-          <Link
-            href={current.href}
-            className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-9 py-4 text-lg font-semibold rounded-full transition-all inline-block text-center"
-          >
-            {current.cta} →
-          </Link>
-          <span className="text-white/75 text-base" aria-live="polite">{current.promise}</span>
-        </div>
-
-        <p className="hero-rise mt-6 text-white/75 text-base" style={{ animationDelay: '0.52s' }}>
-          {current.id === 'headshots' ? (
-            <>
-              Know what you need?{' '}
-              <Link href="/premium-headshots#booking-heading" className="text-[var(--color-primary-light)] underline underline-offset-2 hover:text-white">
-                Book a studio session
-              </Link>{' '}
-              or{' '}
-              <Link href="/on-site-photography" className="text-[var(--color-primary-light)] underline underline-offset-2 hover:text-white">
-                plan a team headshot day
+        {current.id === 'headshots' ? (
+          // Headshots splits right here (for me / for my team), so nobody has to choose twice.
+          <div className="hero-rise" style={{ animationDelay: '0.45s' }}>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/premium-headshots#booking-heading"
+                className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-7 py-4 rounded-full transition-all text-center"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">For me</span>
+                <span className="block text-lg font-semibold">Book a studio session →</span>
               </Link>
-              .
-            </>
-          ) : (
-            <>
+              <Link
+                href="/on-site-photography"
+                className="border-[1.5px] border-white/40 hover:border-white text-white px-7 py-4 rounded-full transition-all text-center"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-light)]">For my team</span>
+                <span className="block text-lg font-semibold">Plan a headshot day →</span>
+              </Link>
+            </div>
+            <p className="mt-5 text-white/75 text-base">
+              Same coaching, same look. Studio sessions book online; team days come to your office.
+            </p>
+          </div>
+        ) : (
+          <div className="hero-rise" style={{ animationDelay: '0.45s' }}>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <Link
+                href={current.href}
+                className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-9 py-4 text-lg font-semibold rounded-full transition-all inline-block text-center"
+              >
+                {current.cta} →
+              </Link>
+              <span className="text-white/75 text-base" aria-live="polite">{current.promise}</span>
+            </div>
+            <p className="mt-6 text-white/75 text-base">
               Already have a date?{' '}
               <Link href="/contact-quote" className="text-[var(--color-primary-light)] underline underline-offset-2 hover:text-white">
                 Plan it with us
               </Link>
               .
-            </>
-          )}
-        </p>
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="hero-rise relative aspect-[4/3] lg:aspect-[4/5] rounded-2xl overflow-hidden" style={{ animationDelay: '0.2s' }}>
