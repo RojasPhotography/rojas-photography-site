@@ -18,7 +18,7 @@ const faqs = [
   {
     question: 'How much do professional headshots cost in Modesto?',
     answer:
-      'Rojas Photography professional headshot sessions are priced at $150 for the session fee, plus $150 per image you select. This transparent, flexible pricing means you only pay for the photos you love with no package minimums or surprise costs. You choose and purchase your favorites in the studio; your professionally edited images arrive in your inbox within 48 hours, ready for LinkedIn, your website, and business marketing materials.',
+      'Rojas Photography professional headshot sessions are priced at $150 for the session fee, plus $150 per image you select. This transparent, flexible pricing means you only pay for the photos you love with no package minimums or surprise costs. Prefer we come to you? Signature sessions at your office start at $300 locally, plus $150 per image. You choose and purchase your favorites in the studio; your professionally edited images arrive in your inbox within 48 hours, ready for LinkedIn, your website, and business marketing materials.',
   },
   {
     question: 'What should I wear for corporate headshot photos?',
@@ -89,13 +89,13 @@ export default function PremiumHeadshotsPage() {
         <div className="max-w-7xl mx-auto px-8 py-14 md:py-20 grid lg:grid-cols-2 gap-14 items-center text-white">
           <div>
             <p className="text-[var(--color-primary-light)] font-semibold text-xs md:text-sm tracking-[0.22em] mb-6 uppercase">
-              Premium Corporate Headshots | Modesto, CA
+              Signature Headshots · Premium Corporate Headshots in Modesto, CA
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl mb-6 leading-[1.05] tracking-[-0.01em]">
               Professional Headshots Shouldn&apos;t Feel Awkward.
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-10 max-w-xl leading-relaxed">
-              Most professionals feel camera-shy or don&apos;t know how to pose. Our guided headshot sessions in Modesto include real-time coaching so you feel confident, look natural, and walk away with a headshot that builds credibility.
+              Most professionals feel camera-shy or don&apos;t know how to pose. Signature Headshots are one-on-one sessions with real-time coaching, in our Modesto studio or at your office, so you feel confident, look natural, and walk away with a headshot that builds credibility.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -105,10 +105,10 @@ export default function PremiumHeadshotsPage() {
                 Book Your Session
               </a>
               <Link
-                href="/discovery-call"
+                href="/on-site-photography"
                 className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block text-center"
               >
-                Schedule Discovery Call
+                Photographing a whole team?
               </Link>
             </div>
           </div>
@@ -354,7 +354,7 @@ export default function PremiumHeadshotsPage() {
                 <p className="text-sm font-semibold text-[var(--color-text-dark)] mb-1">How your total is calculated:</p>
                 <p className="text-[var(--color-text-body)] text-sm"><span className="font-semibold">$150 session fee</span> + <span className="font-semibold">$150 × images you select</span> = your total</p>
               </div>
-              <p className="text-[var(--color-text-muted)] text-sm mb-2">Rush delivery available — 24-hour turnaround for an additional $75 per image</p>
+              <p className="text-[var(--color-text-muted)] text-sm mb-2">Rush delivery available — 24-hour turnaround for an additional $75 per image. At your office instead? Signature sessions on-site start at $300 locally, plus $150 per image</p>
               <p className="text-[var(--color-text-muted)] text-sm mb-10">
                 Want the full breakdown? Read our guide to{' '}
                 <Link href="/professional-headshot-cost" className="text-[var(--color-primary)] underline">how much a professional headshot costs</Link>.
@@ -412,10 +412,10 @@ export default function PremiumHeadshotsPage() {
                   Book Your Session
                 </a>
                 <Link
-                  href="/discovery-call"
+                  href="/on-site-photography"
                   className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
                 >
-                  Schedule Discovery Call
+                  Photographing a whole team?
                 </Link>
               </div>
             </SectionReveal>
@@ -491,9 +491,26 @@ export default function PremiumHeadshotsPage() {
         <section className="py-20 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="booking-heading">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 id="booking-heading" className="text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Schedule Your Session</h2>
-              <p className="text-lg text-center text-[var(--color-text-body)] mb-16">Select your preferred date and time below to book your premium headshot session.</p>
+              <h2 id="booking-heading" className="scroll-mt-28 text-3xl md:text-4xl text-center mb-4 text-[var(--color-text-dark)]">Book Signature Headshots in Our Studio</h2>
+              <p className="text-lg text-center text-[var(--color-text-body)] mb-8">Pick a date and time below. Here&apos;s what you&apos;re booking:</p>
             </SectionReveal>
+            {/* Last questions answered right where people commit (visitors often jump straight here) */}
+            <ul className="max-w-3xl mx-auto grid sm:grid-cols-3 gap-4 mb-12 text-[var(--color-text-body)]">
+              {[
+                { t: '$150 session', d: 'Plus $150 per finished image you choose. No minimum.' },
+                { t: 'Choose before you leave', d: 'Pick your favorites with us; edited finals in your inbox within 48 hours.' },
+                { t: 'A prep guide after you book', d: 'What to wear and what to expect, so you walk in ready.' },
+              ].map((i) => (
+                <li key={i.t} className="bg-white rounded-xl p-5 border border-gray-100">
+                  <p className="font-semibold text-[var(--color-text-dark)] mb-1">{i.t}</p>
+                  <p className="text-sm leading-relaxed">{i.d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-center text-[var(--color-text-body)] -mt-6 mb-12">
+              Rather we come to you? Signature sessions at your office start at $300 locally, plus $150 per image.{' '}
+              <Link href="/contact-quote" className="text-[var(--color-primary)] font-semibold underline">Plan it with us</Link>.
+            </p>
 
             <div className="flex justify-center">
               <BookingScheduler height={750} />
@@ -508,9 +525,10 @@ export default function PremiumHeadshotsPage() {
         />
 
         <CTASection
-          heading="Want to Discuss Your Project First?"
-          subheading="Schedule a free discovery call to discuss your professional photography needs."
-          primaryLabel="Book Your Discovery Call"
+          heading="Ready for a Headshot That Looks Like You?"
+          subheading="Studio sessions book online in minutes. Questions first? Call us and talk with Alfonso or Niomi."
+          primaryHref="/premium-headshots#booking-heading"
+          primaryLabel="Book a studio session"
           showContactInfo={false}
         />
       </main>

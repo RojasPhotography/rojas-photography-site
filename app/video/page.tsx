@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import SectionReveal from '../components/SectionReveal';
@@ -11,6 +12,10 @@ import DefinitionBox from '../components/DefinitionBox';
 import VideoFacade from '../components/VideoFacade';
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema, generateVideoSchema } from '../lib/schema';
 import { serviceDefinitions } from '../lib/definitions';
+import PerceptionAuditForm from './PerceptionAuditForm';
+
+// Free 20-minute video call in 17hats (Alfonso's calendar; Niomi joins when she can).
+const BOOK_CALL_URL = 'https://Rojasheadshots.17hats.com/p#/scheduling/Yr1gBeiiQimD/s/115740';
 
 const faqs = [
   {
@@ -172,20 +177,21 @@ export default function VideoServicesPage() {
       ))}
       <div className="min-h-screen bg-white">
       <HeroSection
-        title="Your Company Is Doing Something Worth Seeing. Is Anyone Seeing It?"
-        subtitle="Brand films, client testimonials, event coverage and social reels that show prospects your story before they ever pick up the phone, led start to finish by Alfonso and Niomi Rojas."
+        title="You do great work. Your video should prove it."
+        subtitle="Whether you've never filmed a thing or your team posts every week, we put the people who know your work best on camera, so prospects see what makes you great before they ever call."
         tag="Corporate Videographers in Modesto & the Central Valley"
         tagIsHeading
         gradient
       >
         <div className="flex flex-col md:flex-row gap-4 justify-center mt-8">
-          <Link href="/contact-quote" className="btn-primary px-10 py-4 text-lg font-semibold rounded-full text-center inline-block">
-            Request a Video Quote
-          </Link>
-          <Link href="/discovery-call" className="btn-outline px-10 py-4 text-lg font-semibold rounded-full text-center inline-block">
-            Schedule a Discovery Call
-          </Link>
+          <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full text-center inline-block transition-all">
+            Let&apos;s Talk About Your Story
+          </a>
+          <a href="#perception-audit" className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full text-center inline-block transition-all">
+            Get the Perception Audit
+          </a>
         </div>
+        <p className="mt-4 text-sm text-white/80">Free 20-minute call with Alfonso and Niomi</p>
       </HeroSection>
 
       <main id="main-content">
@@ -194,29 +200,86 @@ export default function VideoServicesPage() {
           <LogoMarquee />
         </SectionReveal>
 
+        {/* Where are you starting from? Two audiences, each sees themselves */}
+        <section className="py-16 md:py-20 px-8 bg-white" aria-labelledby="starting-heading">
+          <div className="max-w-6xl mx-auto">
+            <SectionReveal>
+              <h2 id="starting-heading" className="text-3xl md:text-4xl text-center mb-12 text-[var(--color-text-dark)]">Where are you starting from?</h2>
+            </SectionReveal>
+            <div className="grid md:grid-cols-2 gap-8">
+              {[
+                {
+                  label: "We haven't made video yet",
+                  title: "Let's get your story out of your head and on screen.",
+                  points: [
+                    'You approve the story before a camera ever comes out.',
+                    'We work around your schedule, not the other way around.',
+                    'Your price is set before we start. No surprises.',
+                    'We coach your people so they sound like themselves.',
+                  ],
+                  closer: "You don't need to know what to say or how to say it. That's our job.",
+                },
+                {
+                  label: 'We already make video',
+                  title: "Let's make your video as good as your work.",
+                  points: [
+                    'Fresh eyes on your story, so your content stops blending in.',
+                    'A polished, premium look your team can build on.',
+                    'We help your team say something people remember.',
+                    'One consistent standard across every piece, from the CEO message to the event recap.',
+                  ],
+                  closer: "Whether we shape the story or shoot your plan, we're in it with you as partners.",
+                },
+              ].map((col) => (
+                <SectionReveal key={col.label}>
+                  <div className="h-full flex flex-col bg-[var(--color-bg-warm)] p-8 md:p-10 rounded-2xl">
+                    <p className="text-sm font-semibold text-[var(--color-primary)] mb-3">{col.label}</p>
+                    <h3 className="text-2xl md:text-3xl text-[var(--color-text-dark)] mb-6 leading-snug">{col.title}</h3>
+                    <ul className="space-y-4 mb-8 flex-1">
+                      {col.points.map((pt) => (
+                        <li key={pt} className="flex gap-3 text-[var(--color-text-body)]">
+                          <CheckCircle2 size={20} className="text-[var(--color-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-[var(--color-text-dark)] font-medium">{col.closer}</p>
+                  </div>
+                </SectionReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* StoryBrand: the problem */}
         <section className="py-16 px-8 bg-white">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-3xl mx-auto">
             <SectionReveal>
-              <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-6">Your Competitors Already Have Video. Your Prospects Are Watching It.</h2>
-              <div className="space-y-4 text-[var(--color-text-body)] leading-relaxed">
-                <p>
-                  Most decision-makers won&apos;t call a company they can&apos;t picture. When they land on your site and there&apos;s no video, they don&apos;t stop to think &ldquo;this company doesn&apos;t have video.&rdquo; They move on, to the company that gave them something to watch.
+              <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-6">Your prospects are already deciding about you.</h2>
+              <p className="text-lg text-[var(--color-text-body)] leading-relaxed">
+                They look you up before they ever call, and they judge whatever they find. If there&apos;s no video, they fill in the blanks. If your video looks like everyone else&apos;s, they assume you are too. Either way, you&apos;re better than they can tell. It&apos;s not just the meeting you&apos;re losing. It&apos;s the meeting you never get.
+              </p>
+            </SectionReveal>
+          </div>
+        </section>
+
+        {/* Perception Audit: the low-commitment next step */}
+        <section id="perception-audit" className="py-16 md:py-20 px-8 bg-[var(--color-bg-warm)] scroll-mt-24" aria-labelledby="audit-heading">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-[1.1fr_1fr] gap-10 md:gap-14 items-center">
+            <SectionReveal>
+              <div>
+                <p className="text-sm font-semibold text-[var(--color-primary)] mb-3">Free 9-question worksheet</p>
+                <h2 id="audit-heading" className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-5">See your business the way your clients do.</h2>
+                <p className="text-lg text-[var(--color-text-body)] leading-relaxed mb-8">
+                  Nine honest questions that show the gap between how you see your company and how the market sees it, whether you have video today or not. It takes about 20 minutes, and most people find question 3 the hardest.
                 </p>
+                <div className="hidden md:block relative w-48 aspect-[900/1165] rounded-lg overflow-hidden shadow-xl ring-1 ring-black/5 rotate-[-2deg]">
+                  <Image src="/images/video/perception-audit-preview.jpg" alt="First page of The Perception Audit worksheet" fill sizes="192px" className="object-cover" />
+                </div>
               </div>
-              <div className="my-8 border-l-4 border-[var(--color-primary)] bg-[var(--color-bg-warm)] rounded-r-2xl px-6 py-5">
-                <p className="text-2xl md:text-3xl text-[var(--color-text-dark)] leading-snug">
-                  91% of businesses now use video as a marketing tool.
-                </p>
-                <p className="text-sm text-[var(--color-text-muted)] mt-2">
-                  Source: Wyzowl, Video Marketing Statistics 2026
-                </p>
-              </div>
-              <div className="space-y-4 text-[var(--color-text-body)] leading-relaxed">
-                <p>
-                  The frustrating part is that your message is good. The work is real and the team is capable. What&apos;s missing is proof, and video is the fastest way to show it.
-                </p>
-              </div>
+            </SectionReveal>
+            <SectionReveal>
+              <PerceptionAuditForm idPrefix="audit-top" />
             </SectionReveal>
           </div>
         </section>
@@ -381,43 +444,32 @@ export default function VideoServicesPage() {
           </div>
         </section>
 
-        {/* Process */}
+        {/* StoryBrand: the plan */}
         <section className="py-20 px-8 bg-[var(--color-bg-warm)]">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 className="text-3xl md:text-4xl text-center mb-16 text-[var(--color-text-dark)]">How We Produce Your Video</h2>
+              <h2 className="text-3xl md:text-4xl text-center mb-16 text-[var(--color-text-dark)]">How It Works</h2>
             </SectionReveal>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { n: '01', t: 'Story Development', d: 'We learn your goals, audience and key messages, then build the narrative structure and shot list together.' },
-                { n: '02', t: 'Production', d: 'We bring cameras, audio, lighting and drones when needed, and guide your team through conversational interviews at your location or in studio.' },
-                { n: '03', t: 'Editing', d: 'Color grading, sound design, motion graphics and licensed music, edited to keep your team natural on screen.' },
+                { n: '1', t: 'Talk with us', d: 'A free 20-minute call with Alfonso and Niomi. Tell us what your company does well and who you want to reach. We reply with a clear quote, set before we start.' },
+                { n: '2', t: 'We shape the story and film it', d: 'You approve the story before a camera comes out. We work around your schedule and coach your people so they sound like themselves.' },
+                { n: '3', t: 'Put it to work', d: 'Revisions are included. You get finished cuts for your website, LinkedIn and social, ready to share.' },
               ].map((step) => (
                 <SectionReveal key={step.n}>
                   <div>
-                    <span className="text-5xl font-bold text-[var(--color-primary-light)]">{step.n}</span>
-                    <h3 className="text-xl text-[var(--color-text-dark)] mt-4 mb-3">{step.t}</h3>
-                    <p className="text-[var(--color-text-body)] text-sm leading-relaxed">{step.d}</p>
+                    <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center text-xl font-bold mb-5">{step.n}</div>
+                    <h3 className="text-xl text-[var(--color-text-dark)] mb-3">{step.t}</h3>
+                    <p className="text-[var(--color-text-body)] leading-relaxed">{step.d}</p>
                   </div>
                 </SectionReveal>
               ))}
             </div>
             <SectionReveal>
-              <div className="mt-16 bg-white rounded-2xl border border-gray-100 p-8 md:p-10 max-w-4xl mx-auto">
-                <h3 className="text-2xl text-[var(--color-text-dark)] mb-6 text-center">Our Promise to You</h3>
-                <ul className="grid md:grid-cols-2 gap-x-10 gap-y-4">
-                  {[
-                    'You approve the story and shot list before we film.',
-                    'Rounds of revisions are included in every project.',
-                    'Your quote is set before we start, with no surprises on the invoice.',
-                    'No memorizing required. We bring a teleprompter, and if your team prefers to speak from memory, we coach them so it never sounds rehearsed.',
-                  ].map((promise) => (
-                    <li key={promise} className="flex gap-3 text-[var(--color-text-body)]">
-                      <CheckCircle2 size={20} className="text-[var(--color-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{promise}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="text-center mt-14">
+                <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="btn-primary px-10 py-4 text-lg font-semibold rounded-full inline-block">
+                  Let&apos;s Talk About Your Story
+                </a>
               </div>
             </SectionReveal>
           </div>
@@ -477,15 +529,15 @@ export default function VideoServicesPage() {
             <SectionReveal>
               <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-4">Your Story Is Ready. Let&apos;s Put It on Screen.</h2>
               <p className="text-[var(--color-text-body)] text-lg mb-8 leading-relaxed">
-                Tell us what you need and where. We reply with a custom quote within 24 hours. Looking for photography instead? See our <Link href="/commercial" className="underline">commercial photography</Link>, <Link href="/event-photography" className="underline">event photography</Link> and <Link href="/conference-photography" className="underline">conference coverage</Link>.
+                Start with a free 20-minute call with Alfonso and Niomi, or grab the Perception Audit first. Looking for photography instead? See our <Link href="/commercial" className="underline">commercial photography</Link>, <Link href="/event-photography" className="underline">event photography</Link> and <Link href="/conference-photography" className="underline">conference coverage</Link>.
               </p>
               <div className="flex flex-col md:flex-row gap-4 justify-center">
-                <Link href="/contact-quote" className="btn-primary px-10 py-4 text-lg font-semibold rounded-full text-center inline-block">
-                  Request a Video Quote
-                </Link>
-                <Link href="/discovery-call" className="btn-outline px-10 py-4 text-lg font-semibold rounded-full text-center inline-block">
-                  Schedule a Discovery Call
-                </Link>
+                <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="btn-primary px-10 py-4 text-lg font-semibold rounded-full text-center inline-block">
+                  Let&apos;s Talk About Your Story
+                </a>
+                <a href="#perception-audit" className="btn-outline px-10 py-4 text-lg font-semibold rounded-full text-center inline-block">
+                  Get the Perception Audit
+                </a>
               </div>
             </SectionReveal>
           </div>

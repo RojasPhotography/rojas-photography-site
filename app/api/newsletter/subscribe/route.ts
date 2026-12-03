@@ -6,6 +6,25 @@ import { escapeHtml, normalizeEmail, unsubscribeHeaders, unsubscribeUrl, POSTAL_
 
 const SOURCE_PATTERN = /^[a-z0-9\/_-]{1,80}$/i;
 
+// People who sign up through the Perception Audit get the audit right away (sent by
+// /api/perception-audit), so their welcome series starts the next morning instead of
+// landing on top of it. Plain newsletter signups still get the welcome email immediately.
+const DELAYED_WELCOME_SOURCES = new Set(['video/perception-audit']);
+
+/** 9:00 AM Pacific tomorrow, as a Date (handles daylight saving). */
+function tomorrowMorningPacific(hour = 9): Date {
+  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const [m, d, y] = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(tomorrow).split('/').map(Number);
+  const laHour = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' });
+  for (const offset of [7, 8]) {
+    const candidate = new Date(Date.UTC(y, m - 1, d, hour + offset));
+    if (Number(laHour.format(candidate)) === hour) return candidate;
+  }
+  return new Date(Date.UTC(y, m - 1, d, hour + 8));
+}
+
 export async function POST(request: Request) {
   try {
     const supabase = getSupabase();
@@ -69,6 +88,8 @@ export async function POST(request: Request) {
 
     // Only send welcome sequence if subscriber signed up themselves (not manually added by admin)
     const isAdminManualAdd = source_page === 'admin-manual-add';
+    // When the welcome series starts: now, or tomorrow morning for Perception Audit signups
+    const welcomeAt: Date | null = source_page && DELAYED_WELCOME_SOURCES.has(source_page) ? tomorrowMorningPacific() : null;
 
     if (!isAdminManualAdd) {
       // Queue welcome sequence emails 2–5 (email 1 is sent inline below)
@@ -89,7 +110,7 @@ export async function POST(request: Request) {
           .eq('status', 'pending');
 
         if (sequenceEmails && sequenceEmails.length > 0) {
-          const now = new Date();
+          const now = welcomeAt ?? new Date();
           const queueItems = sequenceEmails.map((seqEmail) => {
             const scheduledFor = new Date(now);
             scheduledFor.setDate(scheduledFor.getDate() + seqEmail.delay_days);
@@ -115,6 +136,7 @@ export async function POST(request: Request) {
       replyTo: ['alfonso@rojasphotography.net', 'niomi@rojasphotography.net'],
       to: email,
       headers: unsubscribeHeaders(email),
+      ...(welcomeAt ? { scheduledAt: welcomeAt.toISOString() } : {}),
       subject: 'Welcome to Rojas Photography — we\'re honored you\'re here',
       html: `
         <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #333; background-color: #ffffff;">

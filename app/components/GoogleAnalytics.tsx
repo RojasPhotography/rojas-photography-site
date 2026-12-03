@@ -54,6 +54,42 @@ export default function GoogleAnalytics({ measurementId }: { measurementId: stri
             }
           });
 
+          // Track studio booking buttons (Book a session / Book a studio session)
+          document.addEventListener('click', function(e) {
+            const target = e.target.closest('a[href*="booking-heading"]');
+            if (target) {
+              gtag('event', 'studio_booking_click', {
+                event_category: 'conversion',
+                event_label: 'Studio Booking Button',
+                value: 5
+              });
+            }
+          });
+
+          // Track team-day planning buttons (jump to the form on the team-day page)
+          document.addEventListener('click', function(e) {
+            const target = e.target.closest('a[href="#plan"], a[href$="on-site-photography#plan"]');
+            if (target) {
+              gtag('event', 'team_plan_click', {
+                event_category: 'conversion',
+                event_label: 'Plan a team headshot day',
+                value: 5
+              });
+            }
+          });
+
+          // Track the free 20-minute video call (17hats booking page)
+          document.addEventListener('click', function(e) {
+            const target = e.target.closest('a[href*="Yr1gBeiiQimD"]');
+            if (target) {
+              gtag('event', 'video_call_click', {
+                event_category: 'conversion',
+                event_label: "Let's Talk About Your Story",
+                value: 5
+              });
+            }
+          });
+
           // Track Quote Request buttons
           document.addEventListener('click', function(e) {
             const target = e.target.closest('a[href*="contact-quote"]');

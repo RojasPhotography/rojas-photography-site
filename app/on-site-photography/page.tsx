@@ -10,6 +10,8 @@ import CTASection from '../components/CTASection';
 import FAQSection from '../components/FAQSection';
 import SchemaScript from '../components/SchemaScript';
 import DefinitionBox from '../components/DefinitionBox';
+import ContactFormEmbed from '../components/ContactFormEmbed';
+import SchedulerEmbed from '../components/SchedulerEmbed';
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from '../lib/schema';
 import { serviceDefinitions, statistics } from '../lib/definitions';
 
@@ -84,7 +86,7 @@ export default function OnSitePhotographyPage() {
       <HeroSection
         image="/images/Move Staff Group 9.jpg"
         title="Coordinating Team Headshots Shouldn't Be a Logistics Nightmare."
-        tag="Professional On-Site Photography | Modesto, CA"
+        tag="Team Headshot Days · On-Site Photography | Modesto, CA"
         objectPosition="50% 20%"
         fullHeight
       >
@@ -93,16 +95,16 @@ export default function OnSitePhotographyPage() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
           <Link
-            href="/contact-quote"
+            href="#plan"
             className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
           >
-            Request a Quote
+            Plan a team headshot day
           </Link>
           <Link
-            href="/discovery-call"
+            href="/work/kaiser-innovations-team-headshots"
             className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
           >
-            Schedule Discovery Call
+            See the Kaiser team day
           </Link>
         </div>
       </HeroSection>
@@ -223,10 +225,10 @@ export default function OnSitePhotographyPage() {
               Stop coordinating travel to studios. We come to you.
             </p>
             <Link
-                href="/contact-quote"
+                href="#plan"
                 className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
               >
-                Request a Quote
+                Plan a team headshot day
               </Link>
           </SectionReveal>
         </ParallaxBand>
@@ -291,16 +293,16 @@ export default function OnSitePhotographyPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href="/contact-quote"
+                  href="#plan"
                   className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
                 >
-                  Request a Quote
+                  Plan a team headshot day
                 </Link>
                 <Link
-                  href="/discovery-call"
+                  href="/work/kaiser-innovations-team-headshots"
                   className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
                 >
-                  Schedule Discovery Call
+                  See the Kaiser team day
                 </Link>
               </div>
             </SectionReveal>
@@ -338,10 +340,10 @@ export default function OnSitePhotographyPage() {
                 <h3 className="text-2xl text-[var(--color-primary)] mb-4">Pricing</h3>
                 <p className="text-[var(--color-text-body)] mb-6">Custom pricing based on your organization&apos;s size and photography needs.</p>
                 <Link
-                  href="/contact-quote"
+                  href="#plan"
                   className="btn-primary px-8 py-3 text-base font-semibold rounded-full inline-block"
                 >
-                  Get Your Quote
+                  Plan a team headshot day
                 </Link>
               </div>
             </SectionReveal>
@@ -403,23 +405,39 @@ export default function OnSitePhotographyPage() {
           </div>
         </section>
 
-        {/* Final CTA Before FAQ */}
-        <section className="py-12 px-8 bg-[var(--color-bg-warm)] text-center">
-          <div className="max-w-2xl mx-auto">
+        {/* Plan your team day: form and call right here, so a team buyer never has to hunt for the next step */}
+        <section id="plan" className="py-16 md:py-20 px-8 bg-[var(--color-bg-warm)] scroll-mt-24" aria-labelledby="plan-heading">
+          <div className="max-w-3xl mx-auto">
             <SectionReveal>
-              <h2 className="text-2xl md:text-3xl text-[var(--color-text-dark)] mb-4">
-                Your Team Deserves Professional Headshots
+              <h2 id="plan-heading" className="text-3xl md:text-4xl text-center text-[var(--color-text-dark)] mb-4">
+                Plan your team headshot day
               </h2>
-              <p className="text-[var(--color-text-body)] mb-6 leading-relaxed">
-                Join the Central Valley organizations who&apos;ve trusted us to handle their team photography efficiently and professionally. Consistent team imagery is one quote away.
+              <p className="text-center text-lg text-[var(--color-text-body)] leading-relaxed mb-3">
+                Tell us how many people, where, and roughly when. Alfonso or Niomi will reply within 24 hours with a plan and a clear quote.
               </p>
-              <Link
-                href="/contact-quote"
-                className="btn-primary px-10 py-4 text-lg font-semibold rounded-full inline-block"
-              >
-                Request a Quote
-              </Link>
+              <p className="text-center text-[var(--color-text-muted)] mb-10">
+                $150 per person, no minimum. Same-day gallery.
+              </p>
             </SectionReveal>
+            <ContactFormEmbed />
+            <p className="text-center text-[var(--color-text-muted)] text-sm mt-6">
+              Booking just for yourself?{' '}
+              <Link href="/premium-headshots#booking-heading" className="text-[var(--color-primary)] underline">Book Signature Headshots instead</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section id="plan-call" className="py-16 px-8 bg-white" aria-labelledby="plan-call-heading">
+          <div className="max-w-3xl mx-auto">
+            <SectionReveal>
+              <h2 id="plan-call-heading" className="text-2xl md:text-3xl text-center text-[var(--color-text-dark)] mb-3">
+                Rather talk it through first?
+              </h2>
+              <p className="text-center text-[var(--color-text-body)] mb-8">
+                Pick a time for a free call. We&apos;ll walk through headcount, schedule and setup, and you&apos;ll leave with a clear next step.
+              </p>
+            </SectionReveal>
+            <SchedulerEmbed />
           </div>
         </section>
 
@@ -432,8 +450,8 @@ export default function OnSitePhotographyPage() {
         <CTASection
           heading="Ready to Bring Professional Photography On-Site?"
           subheading="Let us handle your team's professional headshots and corporate photography at your location."
-          primaryHref="/contact-quote"
-          primaryLabel="Request a Quote"
+          primaryHref="#plan"
+          primaryLabel="Plan a team headshot day"
         />
       </main>
       </div>
