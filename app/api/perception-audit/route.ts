@@ -1,3 +1,5 @@
+import { readFile } from 'fs/promises';
+import path from 'path';
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 import { POST as subscribe } from '../newsletter/subscribe/route';
@@ -26,7 +28,20 @@ export async function POST(request: Request) {
   if (!name) return NextResponse.json({ error: 'Please enter your first name.' }, { status: 400 });
   if (!email) return NextResponse.json({ error: 'Please enter a valid work email.' }, { status: 400 });
 
-  const pdfUrl = `${SITE_URL}/perception-audit.pdf`;
+  // Same host the form was sent from, so preview deployments link to their own copy.
+  const pdfUrl = new URL('/perception-audit.pdf', request.url).href;
+
+  // Attach the fillable PDF too. The link in the email stays as a backup,
+  // since some company mail filters strip attachments from senders they don't know.
+  let attachment: { filename: string; content: Buffer } | null = null;
+  try {
+    attachment = {
+      filename: 'The Perception Audit.pdf',
+      content: await readFile(path.join(process.cwd(), 'public', 'perception-audit.pdf')),
+    };
+  } catch (err) {
+    console.error('Perception Audit PDF not found for attachment:', err);
+  }
   const first = escapeHtml(name.split(' ')[0]);
 
   try {
@@ -37,6 +52,7 @@ export async function POST(request: Request) {
       to: email,
       headers: unsubscribeHeaders(email),
       tags: [{ name: 'campaign', value: 'perception-audit' }],
+      ...(attachment ? { attachments: [attachment] } : {}),
       subject: 'Your Perception Audit (question 3 is the hard one)',
       html: `
         <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #333; background: #ffffff;">
@@ -45,9 +61,9 @@ export async function POST(request: Request) {
           </div>
           <div style="padding: 36px 40px 28px;">
             <h1 style="color: #0f3d2a; font-size: 24px; line-height: 1.3; margin: 0 0 16px;">Here's your Perception Audit, ${first}.</h1>
-            <p style="font-size: 16px; line-height: 1.7; margin: 0 0 16px; color: #444;">Nine questions to see your business the way your clients do. Set aside about 20 quiet minutes, or sit down with your team. The answers that feel uncomfortable are usually the most useful.</p>
+            <p style="font-size: 16px; line-height: 1.7; margin: 0 0 16px; color: #444;">Your copy is attached to this email. It's a fillable PDF, so you can type your answers right into it, or print it and write. Set aside about 20 quiet minutes, or sit down with your team. The answers that feel uncomfortable are usually the most useful.</p>
             <p style="margin: 0 0 28px;">
-              <a href="${pdfUrl}" style="display: inline-block; background: #1F6B4D; color: #ffffff; text-decoration: none; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; padding: 14px 28px; border-radius: 999px;">Open the Perception Audit</a>
+              <a href="${pdfUrl}" style="display: inline-block; background: #1F6B4D; color: #ffffff; text-decoration: none; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; padding: 14px 28px; border-radius: 999px;">Download the Perception Audit</a>
             </p>
             <p style="font-size: 16px; line-height: 1.7; margin: 0 0 16px; color: #444;">A heads-up: most people find question 3 the hardest. Start there if you only have five minutes.</p>
             <div style="background-color: #f5f0ea; border-radius: 12px; padding: 24px 28px; margin: 28px 0;">
