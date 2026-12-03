@@ -354,7 +354,7 @@ export default function PremiumHeadshotsPage() {
                 <p className="text-sm font-semibold text-[var(--color-text-dark)] mb-1">How your total is calculated:</p>
                 <p className="text-[var(--color-text-body)] text-sm"><span className="font-semibold">$150 session fee</span> + <span className="font-semibold">$150 × images you select</span> = your total</p>
               </div>
-              <p className="text-[var(--color-text-muted)] text-sm mb-2">Rush delivery available — 24-hour turnaround for an additional $75 per image</p>
+              <p className="text-[var(--color-text-muted)] text-sm mb-2">Rush delivery available — 24-hour turnaround for an additional $75 per image. At your office instead? Signature sessions on-site start at $300 locally, plus $150 per image</p>
               <p className="text-[var(--color-text-muted)] text-sm mb-10">
                 Want the full breakdown? Read our guide to{' '}
                 <Link href="/professional-headshot-cost" className="text-[var(--color-primary)] underline">how much a professional headshot costs</Link>.

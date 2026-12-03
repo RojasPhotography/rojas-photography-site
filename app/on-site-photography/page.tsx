@@ -86,7 +86,7 @@ export default function OnSitePhotographyPage() {
       <HeroSection
         image="/images/Move Staff Group 9.jpg"
         title="Coordinating Team Headshots Shouldn't Be a Logistics Nightmare."
-        tag="Professional On-Site Photography | Modesto, CA"
+        tag="Team Headshot Days · On-Site Photography | Modesto, CA"
         objectPosition="50% 20%"
         fullHeight
       >
