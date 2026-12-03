@@ -77,6 +77,7 @@ const homeFaqs = [
   {
     question: 'Do I need Signature Headshots or a Team Headshot Day?',
     answer: 'Signature Headshots are for one person, or a few partners: a one-on-one session in our Modesto studio or at your office, with unlimited outfits and hand-finished retouching. A Team Headshot Day is for a whole team, department or firm: we bring the studio to your office, coach everyone, and deliver one consistent look with a same-day gallery for $150 per person. Hosting a conference or expo? A headshot booth photographs every attendee who steps up for one flat rate.',
+  },
 
   {
     question: 'How quickly will I receive my photos?',
@@ -85,6 +86,7 @@ const homeFaqs = [
   {
     question: 'Do you do both photography and video?',
     answer: 'Yes. The same team, led by Alfonso and Niomi, handles both: headshots, event and conference photography, and corporate video including brand and story films, client testimonials, event video coverage and social media reels, with FAA Part 107 certified drone footage when the story calls for it. Because your photos and video come from one team, everything looks like the same company.',
+  },
 
 ];
 
