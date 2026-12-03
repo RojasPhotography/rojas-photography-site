@@ -413,13 +413,13 @@ export default function OnSitePhotographyPage() {
                 Plan your team headshot day
               </h2>
               <p className="text-center text-lg text-[var(--color-text-body)] leading-relaxed mb-3">
-                Tell us how many people, where, and roughly when. Alfonso or Niomi will reply within 24 hours with a plan and a clear quote.
+                Most team days are planned over a quick call or two, often months ahead. Pick a time to talk with Alfonso or Niomi and we&apos;ll walk through headcount, schedule and setup, then follow up with a plan and a clear quote.
               </p>
               <p className="text-center text-[var(--color-text-muted)] mb-10">
                 $150 per person, no minimum. Same-day gallery.
               </p>
             </SectionReveal>
-            <ContactFormEmbed />
+            <SchedulerEmbed />
             <p className="text-center text-[var(--color-text-muted)] text-sm mt-6">
               Booking just for yourself?{' '}
               <Link href="/premium-headshots#booking-heading" className="text-[var(--color-primary)] underline">Book Signature Headshots instead</Link>.
@@ -427,17 +427,17 @@ export default function OnSitePhotographyPage() {
           </div>
         </section>
 
-        <section id="plan-call" className="py-16 px-8 bg-white" aria-labelledby="plan-call-heading">
+        <section id="plan-details" className="py-16 px-8 bg-white" aria-labelledby="plan-details-heading">
           <div className="max-w-3xl mx-auto">
             <SectionReveal>
-              <h2 id="plan-call-heading" className="text-2xl md:text-3xl text-center text-[var(--color-text-dark)] mb-3">
-                Rather talk it through first?
+              <h2 id="plan-details-heading" className="text-2xl md:text-3xl text-center text-[var(--color-text-dark)] mb-3">
+                Prefer to send the details first?
               </h2>
               <p className="text-center text-[var(--color-text-body)] mb-8">
-                Pick a time for a free call. We&apos;ll walk through headcount, schedule and setup, and you&apos;ll leave with a clear next step.
+                Tell us how many people, where, and roughly when. We&apos;ll reply within 24 hours to set up a call.
               </p>
             </SectionReveal>
-            <SchedulerEmbed />
+            <ContactFormEmbed />
           </div>
         </section>
 
