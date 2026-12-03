@@ -17,7 +17,7 @@ import FAQSection from './components/FAQSection';
 export const metadata: Metadata = {
   title: 'Corporate Photography Modesto CA | Professional Headshots',
   description:
-    'Premium corporate headshots in Modesto & the Central Valley — in our studio or at your office. Led by Alfonso and Niomi. Trusted by 500+ executives.',
+    'Corporate photography and video in Modesto, CA: headshots for you or your team, event coverage and brand films. Led by Alfonso and Niomi. Trusted by 500+ executives.',
   robots: 'index, follow',
   alternates: {
     canonical: 'https://rojasphotography.net',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Corporate Photography Modesto CA | Professional Headshots',
     description:
-      'Premium corporate headshots in Modesto & the Central Valley — in our studio or at your office. Led by Alfonso and Niomi. Trusted by 500+ executives.',
+      'Corporate photography and video in Modesto, CA: headshots for you or your team, event coverage and brand films. Led by Alfonso and Niomi. Trusted by 500+ executives.',
     url: 'https://rojasphotography.net',
     type: 'website',
     images: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Corporate Photography Modesto CA | Professional Headshots',
     description:
-      'Premium corporate headshots in Modesto & the Central Valley — in our studio or at your office. Led by Alfonso and Niomi. Trusted by 500+ executives.',
+      'Corporate photography and video in Modesto, CA: headshots for you or your team, event coverage and brand films. Led by Alfonso and Niomi. Trusted by 500+ executives.',
     images: ['/images/kaiser-bts-headshots.jpg'],
   },
 };
