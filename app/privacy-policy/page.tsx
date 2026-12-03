@@ -9,7 +9,7 @@ const EFFECTIVE_DATE = 'December 2, 2026';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Rojas Photography',
   description:
-    'How Rojas Photography collects, uses and protects your information, including our text message terms and how to opt out.',
+    'How Rojas Photography collects, uses and protects your information, and the choices you have.',
   robots: 'index, follow',
   alternates: {
     canonical: 'https://rojasphotography.net/privacy-policy',
@@ -42,8 +42,7 @@ export default function PrivacyPolicyPage() {
             <p className="text-lg text-[var(--color-text-body)] leading-relaxed">
               Rojas Photography LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;) runs rojasphotography.net. This policy explains what
               information we collect, how we use it, who helps us handle it and the choices you have. In short: we
-              use your information to talk with you about photography and video, we never sell it, and we never share
-              your mobile number with anyone for their own marketing.
+              use your information to talk with you about photography and video, and we never sell it.
             </p>
 
             <Section title="Information we collect">
@@ -51,7 +50,7 @@ export default function PrivacyPolicyPage() {
               <ul className="list-disc pl-6 space-y-2">
                 <li>Contact and quote requests: your name, email, phone number, company and project details.</li>
                 <li>Newsletter signups: your name and email address.</li>
-                <li>Free resources such as the Perception Audit: your first name, email address and mobile number, plus whether you agreed to receive text messages.</li>
+                <li>Free resources such as the Perception Audit: your first name and email address.</li>
               </ul>
               <p>
                 <strong>Information collected automatically.</strong> Like most websites, we use Google Analytics and
@@ -67,40 +66,8 @@ export default function PrivacyPolicyPage() {
                 <li>To reply to your questions, prepare quotes and deliver the work you hire us for.</li>
                 <li>To send what you asked for, such as the Perception Audit.</li>
                 <li>To send our monthly newsletter and occasional updates. Every email has an unsubscribe link.</li>
-                <li>To send text messages, only if you agreed to receive them (see Text messages below).</li>
                 <li>To improve our website and keep it secure.</li>
               </ul>
-            </Section>
-
-            <Section id="text-messages" title="Text messages (SMS)">
-              <p>
-                <strong>What you&apos;ll receive.</strong> If you check the box agreeing to texts, Rojas Photography will
-                text you the resource you requested and occasional updates about our photography and video services.
-                Message frequency varies, and we typically send no more than four messages per month.
-              </p>
-              <p>
-                <strong>Your consent is optional.</strong> Agreeing to receive texts is never required to download a
-                resource or to hire us. The box is unchecked unless you check it yourself.
-              </p>
-              <p>
-                <strong>Costs.</strong> Message and data rates may apply, depending on your mobile plan.
-              </p>
-              <p>
-                <strong>How to stop or get help.</strong> Reply <strong>STOP</strong> to any message to opt out. You&apos;ll
-                receive one message confirming you&apos;ve been unsubscribed, and no more after that. Reply{' '}
-                <strong>HELP</strong> for help, or contact us at{' '}
-                <a href="mailto:alfonso@rojasphotography.net" className="text-[var(--color-primary)] underline">alfonso@rojasphotography.net</a>{' '}
-                or <a href="tel:2093803727" className="text-[var(--color-primary)] underline">209-380-3727</a>.
-              </p>
-              <p>
-                <strong>Carriers.</strong> Mobile carriers are not liable for delayed or undelivered messages.
-              </p>
-              <p className="bg-[var(--color-bg-warm)] rounded-xl p-5">
-                <strong>We do not share your mobile number.</strong> No mobile information will be shared with third
-                parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent will
-                not be shared with any third parties. The only exception is the service provider that delivers our text
-                messages on our behalf.
-              </p>
             </Section>
 
             <Section title="Who helps us handle your information">
@@ -111,7 +78,6 @@ export default function PrivacyPolicyPage() {
                 <li>Resend, which delivers our emails.</li>
                 <li>17hats, which runs our contact forms, client management and invoicing.</li>
                 <li>Google Analytics and Microsoft Clarity, for website analytics.</li>
-                <li>A text messaging provider, which delivers our text messages.</li>
               </ul>
               <p>
                 <strong>We do not sell your personal information.</strong> We may also share information if the law
@@ -122,7 +88,6 @@ export default function PrivacyPolicyPage() {
             <Section title="Your choices">
               <ul className="list-disc pl-6 space-y-2">
                 <li>Emails: click &ldquo;Unsubscribe&rdquo; at the bottom of any email.</li>
-                <li>Texts: reply STOP to any message.</li>
                 <li>Cookies: you can block or delete cookies in your browser settings.</li>
                 <li>Your information: ask us to see, correct or delete the information we hold about you.</li>
               </ul>
