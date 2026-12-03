@@ -26,6 +26,9 @@ export default function PerceptionAuditForm({ idPrefix = 'audit' }: { idPrefix?:
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
       setStatus('sent');
+      // Count audit signups as a conversion in Google Analytics
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.('event', 'perception_audit_signup', { event_category: 'conversion', event_label: 'Perception Audit', value: 3 });
     } catch (err) {
       setStatus('error');
       setMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');

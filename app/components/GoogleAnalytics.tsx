@@ -66,6 +66,18 @@ export default function GoogleAnalytics({ measurementId }: { measurementId: stri
             }
           });
 
+          // Track the free 20-minute video call (17hats booking page)
+          document.addEventListener('click', function(e) {
+            const target = e.target.closest('a[href*="Yr1gBeiiQimD"]');
+            if (target) {
+              gtag('event', 'video_call_click', {
+                event_category: 'conversion',
+                event_label: "Let's Talk About Your Story",
+                value: 5
+              });
+            }
+          });
+
           // Track Quote Request buttons
           document.addEventListener('click', function(e) {
             const target = e.target.closest('a[href*="contact-quote"]');
