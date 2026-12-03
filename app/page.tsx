@@ -65,7 +65,7 @@ const homeFaqs = [
   },
   {
     question: 'What services do you offer?',
-    answer: 'For individuals, we offer premium in-studio headshots for executives, attorneys, healthcare and finance professionals, real estate agents and LinkedIn profiles. For teams and companies, we offer on-site team headshots, annual headshot programs and commercial photography. For events and conferences, we offer event photography, conference photography and headshot booths. And for brands, our video production includes brand and story films, event video coverage and social media reels.',
+    answer: 'For individuals, we offer Signature Headshots, one-on-one sessions in our Modesto studio or at your office, for executives, attorneys, healthcare and finance professionals, real estate agents and LinkedIn profiles. For teams and companies, we offer Team Headshot Days at your office, annual headshot programs and commercial photography. For events and conferences, we offer event photography, conference photography and headshot booths. And for brands, our video production includes brand and story films, event video coverage and social media reels.',
   },
   {
     question: 'Where are you located, and do you travel outside of Modesto?',
@@ -232,7 +232,7 @@ export default function HomePage() {
                 We know how frustrating it is when your company looks nothing like the work behind it. Closing that gap is the whole reason we do this.
               </p>
               <p className="text-lg text-[var(--color-text-body)] leading-relaxed mb-4">
-                We come from corporate leadership ourselves, so we know how to work with marketing teams, CEOs, CFOs and the professionals who report to them. We've helped 500+ executives and their teams — from <Link href="/premium-headshots" className="text-[var(--color-primary)] hover:underline">executive headshots</Link> to <Link href="/on-site-photography" className="text-[var(--color-primary)] hover:underline">on-site team photography</Link>, <Link href="/commercial" className="text-[var(--color-primary)] hover:underline">commercial imagery</Link>, and <Link href="/video" className="text-[var(--color-primary)] hover:underline">video production</Link> — create visuals they're genuinely proud to put in front of clients. Not as a vendor. As partners who care about getting it right.
+                We come from corporate leadership ourselves, so we know how to work with marketing teams, CEOs, CFOs and the professionals who report to them. We've helped 500+ executives and their teams — from <Link href="/premium-headshots" className="text-[var(--color-primary)] hover:underline">Signature executive headshots</Link> to <Link href="/on-site-photography" className="text-[var(--color-primary)] hover:underline">team headshot days</Link>, <Link href="/commercial" className="text-[var(--color-primary)] hover:underline">commercial imagery</Link>, and <Link href="/video" className="text-[var(--color-primary)] hover:underline">video production</Link> — create visuals they're genuinely proud to put in front of clients. Not as a vendor. As partners who care about getting it right.
               </p>
               <p className="text-[var(--color-text-body)] leading-relaxed mb-8">
                 We photograph businesses across Modesto, Stockton, Fresno, Sacramento, and the Bay Area — and travel statewide for conferences, events, and team days, including Los Angeles and San Diego.
@@ -412,7 +412,7 @@ export default function HomePage() {
                 href="/premium-headshots#booking-heading"
                 className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
               >
-                Book a Studio Session
+                Book a studio session
               </Link>
             </div>
             <p className="text-white/60 text-sm mt-5">Led by Alfonso and Niomi, with our team when the day calls for it</p>
