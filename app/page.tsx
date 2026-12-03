@@ -11,7 +11,6 @@ import HelpDoors from './components/HelpDoors';
 import SchemaScript from './components/SchemaScript';
 import { generateLocalBusinessSchema, generateWebSiteSchema, generatePersonSchema, generateFAQSchema } from './lib/schema';
 import FAQSection from './components/FAQSection';
-import PerceptionAuditForm from './video/PerceptionAuditForm';
 
 export const metadata: Metadata = {
   title: 'Corporate Photography Modesto CA | Professional Headshots',
@@ -274,24 +273,6 @@ export default function HomePage() {
                 </SectionReveal>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* SB7 transitional CTA: for visitors who aren't ready to book or plan yet */}
-        <section className="py-16 md:py-20 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="not-ready-heading">
-          <div className="max-w-5xl mx-auto grid md:grid-cols-[1.1fr_1fr] gap-10 md:gap-14 items-center">
-            <SectionReveal>
-              <div>
-                <p className="text-sm font-semibold text-[var(--color-primary)] mb-3">Not ready to book yet?</p>
-                <h2 id="not-ready-heading" className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-5">See your business the way your clients do.</h2>
-                <p className="text-lg text-[var(--color-text-body)] leading-relaxed">
-                  The Perception Audit is a free, nine-question worksheet that shows the gap between how you see your company and how clients see it. It takes about 20 minutes, and most people find question 3 the hardest.
-                </p>
-              </div>
-            </SectionReveal>
-            <SectionReveal>
-              <PerceptionAuditForm idPrefix="audit-home" />
-            </SectionReveal>
           </div>
         </section>
 
