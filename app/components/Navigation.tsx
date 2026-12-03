@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 
-// The menu uses the same three words as the homepage hero: Headshots, Events, Video.
+// Menu groups by what the buyer needs: Headshots, Events, Brand & Video (video plus commercial/brand photography).
 const serviceGroups = [
   {
     label: 'Headshots',
@@ -25,11 +25,11 @@ const serviceGroups = [
     ],
   },
   {
-    label: 'Video',
-    tagline: 'Brand films, testimonials, reels & drone',
+    label: 'Brand & Video',
+    tagline: 'Brand films, brand photography & drone',
     items: [
       { href: '/video', label: 'Video Production & Drone' },
-      { href: '/commercial', label: 'Commercial Photography' },
+      { href: '/commercial', label: 'Commercial & Brand Photography' },
     ],
   },
 ];
