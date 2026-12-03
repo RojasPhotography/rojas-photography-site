@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import type { ReactNode } from 'react';
 import SectionReveal from './components/SectionReveal';
 import LogoMarquee from './components/LogoMarquee';
 import ParallaxBand from './components/ParallaxBand';
 import TestimonialCard from './components/TestimonialCard';
 import GoogleReviewsBadge from './components/GoogleReviewsBadge';
 import CTASection from './components/CTASection';
-import HeroPicker from './components/HeroPicker';
+import HelpDoors from './components/HelpDoors';
 import SchemaScript from './components/SchemaScript';
 import { generateLocalBusinessSchema, generateWebSiteSchema, generatePersonSchema, generateFAQSchema } from './lib/schema';
 import FAQSection from './components/FAQSection';
@@ -48,116 +47,6 @@ const otherServices = [
   { href: '/annual-headshot-programs', name: 'Annual Headshot Programs', desc: 'Recurring team days plus new-hire sessions, so your roster stays current.' },
   { href: '/conference-photography', name: 'Conference Photography', desc: 'Multi-day conferences and annual meetings, statewide.' },
   { href: '/commercial', name: 'Commercial Photography', desc: 'Brand imagery for your website and marketing.' },
-];
-
-// The homepage's service lanes: each one starts from the client's situation, then what we do, then the result.
-const moments: {
-  href: string;
-  img: string;
-  alt: string;
-  pos: string;
-  eyebrow: string;
-  situation: string;
-  body: ReactNode;
-  results: string[];
-  links: { href: string; label: string }[];
-  note?: ReactNode;
-}[] = [
-  {
-    href: '/on-site-photography',
-    img: '/images/kaiser-bts-headshots.jpg',
-    alt: 'On-location corporate team headshot day at a Kaiser office',
-    pos: '50% 35%',
-    eyebrow: 'Team Headshot Days · We Come to You',
-    situation: 'When your team page looks like a patchwork',
-    body: (
-      <>
-        We bring the complete studio, with lighting, backdrop and direction, to your office, firm or facility anywhere in
-        California. From a handful of partners to hundreds of employees, everyone is coached and photographed without
-        leaving the building. Hiring all year? An{' '}
-        <Link href="/annual-headshot-programs" className="text-[var(--color-primary)] hover:underline">annual headshot program</Link>{' '}
-        keeps the whole roster current.
-      </>
-    ),
-    results: [
-      'One consistent, on-brand look across the entire team',
-      'Galleries delivered the same day',
-      'Multiple stations or a multi-day schedule for large teams and shift-based workplaces',
-    ],
-    links: [
-      { href: '/on-site-photography', label: 'Plan a team headshot day' },
-      { href: '/work/kaiser-innovations-team-headshots', label: 'See the Kaiser case study' },
-    ],
-  },
-  {
-    href: '/event-photography',
-    img: '/images/work/cla-annual-meeting-2026/cla-annual-meeting-panel-stage-audience.jpg',
-    alt: 'Corporate conference photography — panel on stage at the California Lawyers Association Annual Meeting in San Diego',
-    pos: '50% 50%',
-    eyebrow: 'Events & Conferences · Statewide',
-    situation: 'When your conference or big night is coming up',
-    body: (
-      <>
-        Conferences, galas, award nights and multi-day annual meetings, led by Alfonso and Niomi, with our team covering
-        every room. Add a{' '}
-        <Link href="/headshot-booth" className="text-[var(--color-primary)] hover:underline">headshot booth</Link>{' '}
-        and your attendees leave with a photo they&apos;ll actually use.
-      </>
-    ),
-    results: [
-      'Keynotes and candids covered at the same time',
-      'Photos delivered live via SpotMyPhotos while your event is still running',
-      'Trusted by the California Lawyers Association, every year',
-    ],
-    links: [
-      { href: '/event-photography', label: 'Plan your event coverage' },
-      { href: '/work/cla-annual-meeting-2026', label: 'See the CLA case study' },
-    ],
-  },
-  {
-    href: '/video',
-    img: '/images/BBSI-Corp-Video.jpg',
-    alt: 'Corporate video production behind the scenes for BBSI — Rojas Photography video services',
-    pos: '50% 50%',
-    eyebrow: 'Corporate Video & Drone',
-    situation: 'When people need to feel who you are',
-    body: (
-      <>
-        Brand films, client testimonials, event recaps and social-ready reels, led by Alfonso and Niomi, the same people
-        behind your photography, with FAA-certified drone coverage when the story needs altitude.
-      </>
-    ),
-    results: [
-      'Your photos and video come from one team, so everything looks like the same company',
-      'Short-form cuts for LinkedIn and social from the same shoot',
-    ],
-    links: [{ href: '/video', label: 'Explore video production' }],
-  },
-  {
-    href: '/premium-headshots',
-    img: '/images/headshots/headshot-attorney-02.jpg',
-    alt: 'Professional studio headshot of an attorney at the Rojas Photography studio in Modesto',
-    pos: '50% 16%',
-    eyebrow: 'Signature Studio Session · Modesto',
-    situation: 'When you’re the face of the company',
-    body: (
-      <>
-        For executives, attorneys and personal brands who need one photograph that carries their name. We guide every
-        pose and expression, with unlimited wardrobe changes and hand-finished retouching.
-      </>
-    ),
-    results: [
-      'Choose your favorites with us before you leave',
-      'Edited finals in your inbox within 48 hours',
-    ],
-    links: [{ href: '/premium-headshots#booking-heading', label: 'Book a studio session' }],
-    note: (
-      <>
-        Sessions are $150, plus $150 per finished image you choose. No minimum.{' '}
-        <Link href="/professional-headshot-cost" className="text-[var(--color-primary)] underline">See how headshot pricing works</Link>.
-      </>
-    ),
-  },
 ];
 
 const portfolio: { src: string; alt: string; pos: string }[] = [
@@ -210,19 +99,54 @@ export default function HomePage() {
       <SchemaScript schema={generateFAQSchema(homeFaqs)} />
       <div className="min-h-screen bg-white">
       <main id="main-content">
-      {/* Hero — "I need…" picker: Headshots · Events · Video, matching the menu */}
+      {/* Hero — calm: who we are and two clear next steps. The choices come one scroll down. */}
       <section
         className="relative w-full overflow-hidden pt-20 lg:pt-28"
         style={{ background: 'linear-gradient(135deg, #0F2E1E 0%, #1F6B4D 130%)' }}
         aria-label="Corporate photography and video for California companies"
       >
-        <div className="max-w-7xl mx-auto px-8 py-14 md:py-20">
-          <HeroPicker />
-          <div className="hero-rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ animationDelay: '0.6s' }}>
-            <GoogleReviewsBadge rating="5.0" count={70} href="https://g.page/r/CdOO4Sj3FR_lEBM" />
-            <span className="text-xs md:text-sm tracking-[0.15em] uppercase text-white/70">
-              500+ executives <span className="text-[var(--color-primary-light)]" aria-hidden="true">·</span> Led by Alfonso &amp; Niomi
-            </span>
+        <div className="max-w-7xl mx-auto px-8 py-14 md:py-20 grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-12 lg:gap-16 items-center text-white">
+          <div>
+            <h1 className="hero-rise mb-6" style={{ animationDelay: '0.1s' }}>
+              <span className="block text-[var(--color-primary-light)] font-semibold text-xs md:text-sm tracking-[0.22em] mb-6 uppercase">
+                Corporate Photography &amp; Video · Modesto, CA
+              </span>{' '}
+              <span className="block text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.01em]">
+                Photos and video that make your company look as good as it is.
+              </span>
+            </h1>
+            <p className="hero-rise text-lg md:text-xl max-w-xl leading-relaxed text-white/85 mb-10" style={{ animationDelay: '0.3s' }}>
+              Headshots, events and video for companies across California, led by Alfonso and Niomi.
+            </p>
+            <div className="hero-rise flex flex-col sm:flex-row gap-4" style={{ animationDelay: '0.45s' }}>
+              <a
+                href="#help"
+                className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-9 py-4 text-lg font-semibold rounded-full transition-all inline-block text-center"
+              >
+                See how we can help
+              </a>
+              <Link
+                href="/premium-headshots#booking-heading"
+                className="border-2 border-white/40 text-white hover:bg-white/10 px-9 py-4 text-lg font-semibold rounded-full transition-all inline-block text-center"
+              >
+                Book a studio session
+              </Link>
+            </div>
+            <div className="hero-rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ animationDelay: '0.6s' }}>
+              <GoogleReviewsBadge rating="5.0" count={70} href="https://g.page/r/CdOO4Sj3FR_lEBM" />
+              <span className="text-xs md:text-sm tracking-[0.15em] uppercase text-white/70">500+ executives</span>
+            </div>
+          </div>
+          <div className="hero-rise relative aspect-[4/3] lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl" style={{ animationDelay: '0.2s' }}>
+            <Image
+              src="/images/headshots/headshot-attorney-11.jpg"
+              alt="Studio headshot of a smiling attorney in a yellow blazer, by Rojas Photography in Modesto"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+              style={{ objectPosition: '75% 40%' }}
+            />
           </div>
         </div>
       </section>
@@ -231,6 +155,23 @@ export default function HomePage() {
       <SectionReveal>
         <LogoMarquee />
       </SectionReveal>
+
+      {/* What can we help with? Four doors, one click each */}
+      <section id="help" className="py-16 md:py-20 px-8 bg-[#10301f] text-white scroll-mt-20" aria-labelledby="help-heading">
+        <div className="max-w-7xl mx-auto">
+          <h2 id="help-heading" className="text-3xl md:text-5xl mb-3">What can we help with?</h2>
+          <p className="text-lg text-white/80 mb-10">
+            Headshots for you or your team, event coverage and corporate video, across Modesto, the Central Valley and California. Pick one.
+          </p>
+          <HelpDoors />
+          <p className="mt-8 text-white/75">
+            See it in action:{' '}
+            <Link href="/work/kaiser-innovations-team-headshots" className="text-[var(--color-primary-light)] underline underline-offset-2 hover:text-white">Kaiser Permanente team headshot day</Link>
+            {' · '}
+            <Link href="/work/cla-annual-meeting-2026" className="text-[var(--color-primary-light)] underline underline-offset-2 hover:text-white">California Lawyers Association Annual Meeting</Link>
+          </p>
+        </div>
+      </section>
 
       {/* SB7: The problem & stakes */}
       <section className="py-16 md:py-24 px-8 bg-white" aria-label="Why professional imagery matters">
@@ -332,77 +273,6 @@ export default function HomePage() {
                 </SectionReveal>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* SB7: one problem, many moments — each service framed by the client's situation */}
-        <section className="py-20 md:py-28 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="moments-heading">
-          <div className="max-w-6xl mx-auto">
-            <SectionReveal>
-              <div className="text-center mb-16">
-                <h2 id="moments-heading" className="text-3xl md:text-5xl text-[var(--color-text-dark)] mb-4">
-                  What Are You Getting Ready For?
-                </h2>
-                <p className="text-[var(--color-text-muted)] text-lg max-w-2xl mx-auto">
-                  Team headshot days at your office, event and conference coverage, corporate video, and executive headshots in our Modesto studio, for companies across California. Every job is led by Alfonso and Niomi, with our team when the day calls for it.
-                </p>
-              </div>
-            </SectionReveal>
-
-            {moments.map((m, i) => (
-              <SectionReveal key={m.href}>
-                <div className={`grid md:grid-cols-2 gap-10 md:gap-14 items-center ${i > 0 ? 'mt-16 md:mt-24' : ''}`}>
-                  <Link
-                    href={m.href}
-                    className={`block group rounded-2xl overflow-hidden relative aspect-[4/3] shadow-xl ring-1 ring-black/5 hover:shadow-2xl transition-all ${i % 2 ? 'md:order-2' : ''}`}
-                  >
-                    <Image
-                      src={m.img}
-                      alt={m.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      style={{ objectPosition: m.pos }}
-                    />
-                  </Link>
-                  <div className={i % 2 ? 'md:order-1' : ''}>
-                    <p className="text-[var(--color-primary)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">{m.eyebrow}</p>
-                    <h3 className="text-2xl md:text-4xl text-[var(--color-text-dark)] mb-5">{m.situation}</h3>
-                    <p className="text-lg text-[var(--color-text-body)] leading-relaxed mb-6">{m.body}</p>
-                    <ul className="space-y-3 text-[var(--color-text-body)] mb-8">
-                      {m.results.map((r) => (
-                        <li key={r} className="flex items-start gap-3">
-                          <span className="text-[var(--color-primary)] font-bold mt-0.5" aria-hidden="true">✓</span>
-                          <span>{r}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-col sm:flex-row gap-x-8 gap-y-3">
-                      {m.links.map((l) => (
-                        <Link key={l.href} href={l.href} className="text-[var(--color-primary)] text-lg font-semibold hover:underline">
-                          {l.label} →
-                        </Link>
-                      ))}
-                    </div>
-                    {m.note && <p className="text-sm text-[var(--color-text-muted)] mt-4">{m.note}</p>}
-                  </div>
-                </div>
-              </SectionReveal>
-            ))}
-
-            <SectionReveal>
-              <div className="text-center mt-20">
-                <Link
-                  href="/contact-quote"
-                  className="btn-primary px-10 py-4 text-lg font-semibold rounded-full inline-block"
-                >
-                  Plan it with us
-                </Link>
-                <p className="text-[var(--color-text-muted)] mt-4">
-                  Not sure which one fits? Tell us what&apos;s coming up, and we&apos;ll reply within 24 hours.
-                </p>
-              </div>
-            </SectionReveal>
           </div>
         </section>
 
