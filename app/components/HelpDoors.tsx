@@ -29,7 +29,7 @@ const doors = [
   {
     href: '/event-photography',
     who: 'For your event',
-    title: 'My event covered',
+    title: 'Event Photography',
     line: 'Conferences and galas, with photos delivered live.',
     go: 'Plan your event',
     img: '/images/work/cla-annual-meeting-2026/cla-annual-meeting-panel-stage-audience.jpg',
@@ -39,7 +39,7 @@ const doors = [
   {
     href: '/video',
     who: 'For your brand',
-    title: 'A video about us',
+    title: 'Video',
     line: 'Brand films, client stories and social reels.',
     go: 'See video',
     img: '/images/BBSI-Corp-Video.jpg',
