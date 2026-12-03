@@ -9,8 +9,8 @@ const doors = [
   {
     href: '/premium-headshots',
     who: 'For you',
-    title: 'A headshot for me',
-    line: 'Signature Headshots, in our studio or at your office.',
+    title: 'Signature Headshots',
+    line: 'One-on-one, in our studio or at your office.',
     go: 'See Signature Headshots',
     img: '/images/headshots/headshot-executive-ceo.jpg',
     pos: '48% 25%',
@@ -19,8 +19,8 @@ const doors = [
   {
     href: '/on-site-photography',
     who: 'For your team',
-    title: 'Headshots for my team',
-    line: 'Team Headshot Days: the whole team, one look, same-day gallery.',
+    title: 'Team Headshot Days',
+    line: 'The whole team at your office. One look, same-day gallery.',
     go: 'Plan a team day',
     img: '/images/kaiser-bts-headshots.jpg',
     pos: '50% 40%',
