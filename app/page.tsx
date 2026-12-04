@@ -11,6 +11,7 @@ import HelpDoors from './components/HelpDoors';
 import SchemaScript from './components/SchemaScript';
 import { generateLocalBusinessSchema, generateWebSiteSchema, generatePersonSchema, generateFAQSchema } from './lib/schema';
 import FAQSection from './components/FAQSection';
+import FirstImpressionAuditForm from './components/FirstImpressionAuditForm';
 
 export const metadata: Metadata = {
   title: 'Corporate Photography Modesto CA | Professional Headshots',
@@ -278,6 +279,37 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* SB7 transitional CTA: The First Impression Audit, for visitors not ready to book or call */}
+        <section id="first-impression-audit" className="py-16 md:py-24 px-8 bg-[var(--color-primary-dark)] text-white scroll-mt-20" aria-labelledby="fia-heading">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-[1.15fr_1fr] gap-10 md:gap-14 items-center">
+            <SectionReveal>
+              <div>
+                <p className="text-sm font-semibold text-[var(--color-primary-light)] mb-3">Free 10-minute checklist</p>
+                <h2 id="fia-heading" className="text-3xl md:text-4xl text-white mb-5 [text-wrap:balance]">Not ready to talk yet? See what your company&apos;s photos say first.</h2>
+                <p className="text-lg text-white/85 leading-relaxed mb-8">
+                  The First Impression Audit walks you through the five places prospects and recruits size you up: your leaders, your team page, your events, your video and your first search result. Check Yes or Not yet, count them up, and you&apos;ll know where to start.
+                </p>
+                <div className="flex items-center gap-6">
+                  <div className="hidden sm:block relative w-36 md:w-44 shrink-0 aspect-[900/1165] rounded-lg overflow-hidden shadow-2xl ring-1 ring-white/10 rotate-[-3deg]">
+                    <Image src="/images/first-impression-audit-preview.jpg" alt="First page of The First Impression Audit checklist" fill sizes="176px" className="object-cover" />
+                  </div>
+                  <ul className="text-sm text-white/80 space-y-2">
+                    <li>15 quick Yes / Not yet checks</li>
+                    <li>5 honest questions</li>
+                    <li>A scorecard that shows where to start</li>
+                    <li>Fillable PDF, sent to your inbox</li>
+                  </ul>
+                </div>
+              </div>
+            </SectionReveal>
+            <SectionReveal>
+              <div className="text-[var(--color-text-dark)]">
+                <FirstImpressionAuditForm idPrefix="fia-home" placement="homepage" />
+              </div>
+            </SectionReveal>
+          </div>
+        </section>
+
         {/* Portfolio grid — The Rojas Look */}
         <section className="py-20 md:py-28 px-8 bg-white">
           <div className="max-w-7xl mx-auto">
@@ -414,6 +446,14 @@ export default function HomePage() {
           primaryHref="/contact-quote"
           primaryLabel="Plan it with us"
           subheading="Every month the old photos stay up, they keep making your first impression for you. Team days, events, conferences and video all start here, and studio sessions book online. One clear answer within 24 hours."
+          note={
+            <>
+              Not ready yet?{' '}
+              <Link href="#first-impression-audit" className="font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">
+                Get the free First Impression Audit →
+              </Link>
+            </>
+          }
         />
       </main>
       </div>

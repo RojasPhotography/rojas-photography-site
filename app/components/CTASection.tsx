@@ -8,6 +8,8 @@ interface CTASectionProps {
   primaryLabel?: string;
   showContactInfo?: boolean;
   dark?: boolean;
+  /** Optional quiet line under the buttons (e.g. a lower-commitment offer) */
+  note?: React.ReactNode;
 }
 
 export default function CTASection({
@@ -17,6 +19,7 @@ export default function CTASection({
   primaryLabel = 'Plan it with us',
   showContactInfo = true,
   dark = true,
+  note,
 }: CTASectionProps) {
   const bgClass = dark
     ? 'bg-[var(--color-primary-dark)] text-white'
@@ -36,7 +39,7 @@ export default function CTASection({
           {subheading}
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <div className={`flex flex-col sm:flex-row gap-4 justify-center ${note ? 'mb-6' : 'mb-16'}`}>
           <Link
             href={primaryHref}
             className={`${dark ? 'bg-white text-[var(--color-primary-dark)] hover:bg-gray-100' : 'btn-primary'} px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block`}
@@ -50,6 +53,8 @@ export default function CTASection({
             Call 209-380-3727
           </a>
         </div>
+
+        {note && <p className={`${textClass} mb-16`}>{note}</p>}
 
         {showContactInfo && (
           <div className="flex flex-col md:flex-row justify-center gap-12 text-left">
