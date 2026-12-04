@@ -9,7 +9,7 @@ const SOURCE_PATTERN = /^[a-z0-9\/_-]{1,80}$/i;
 // People who sign up through the Perception Audit get the audit right away (sent by
 // /api/perception-audit), so their welcome series starts the next morning instead of
 // landing on top of it. Plain newsletter signups still get the welcome email immediately.
-const DELAYED_WELCOME_SOURCES = new Set(['video/perception-audit']);
+const DELAYED_WELCOME_SOURCES = new Set(['video/perception-audit', 'first-impression-audit']);
 
 /** 9:00 AM Pacific tomorrow, as a Date (handles daylight saving). */
 function tomorrowMorningPacific(hour = 9): Date {

@@ -1,60 +1,19 @@
-import { readFile } from 'fs/promises';
-import path from 'path';
-import { Resend } from 'resend';
-import { NextResponse } from 'next/server';
-import { POST as subscribe } from '../newsletter/subscribe/route';
-import { escapeHtml, normalizeEmail, unsubscribeHeaders, unsubscribeUrl, POSTAL_ADDRESS, SITE_URL } from '@/app/lib/newsletter-email';
+import { handleAuditSignup } from '@/app/lib/audit-signup';
+import { escapeHtml, unsubscribeUrl, POSTAL_ADDRESS, SITE_URL } from '@/app/lib/newsletter-email';
 
-// The Perception Audit: always email the worksheet (even to people already on the list),
-// then add them to the newsletter through the normal signup path, which starts the welcome sequence.
-// source_page "video/perception-audit" marks them as video-interested for a future video newsletter.
+// The Perception Audit (video page). source_page "video/perception-audit" marks them as
+// video-interested for a future video newsletter; their welcome emails start the next morning.
 
 const BOOKING_URL = 'https://Rojasheadshots.17hats.com/p#/scheduling/Yr1gBeiiQimD/s/115740';
-const SOURCE_PAGE = 'video/perception-audit';
 
-export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 400 });
-  }
-
-  // Honeypot: bots fill this hidden field; pretend it worked.
-  if (body.company_website) return NextResponse.json({ success: true });
-
-  const email = normalizeEmail(body.email);
-  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 100) : '';
-  if (!name) return NextResponse.json({ error: 'Please enter your first name.' }, { status: 400 });
-  if (!email) return NextResponse.json({ error: 'Please enter a valid work email.' }, { status: 400 });
-
-  // Same host the form was sent from, so preview deployments link to their own copy.
-  const pdfUrl = new URL('/perception-audit.pdf', request.url).href;
-
-  // Attach the fillable PDF too. The link in the email stays as a backup,
-  // since some company mail filters strip attachments from senders they don't know.
-  let attachment: { filename: string; content: Buffer } | null = null;
-  try {
-    attachment = {
-      filename: 'The Perception Audit.pdf',
-      content: await readFile(path.join(process.cwd(), 'public', 'perception-audit.pdf')),
-    };
-  } catch (err) {
-    console.error('Perception Audit PDF not found for attachment:', err);
-  }
-  const first = escapeHtml(name.split(' ')[0]);
-
-  try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: 'Alfonso & Niomi Rojas <alfonso@rojasphotography.net>',
-      replyTo: ['alfonso@rojasphotography.net', 'niomi@rojasphotography.net'],
-      to: email,
-      headers: unsubscribeHeaders(email),
-      tags: [{ name: 'campaign', value: 'perception-audit' }],
-      ...(attachment ? { attachments: [attachment] } : {}),
-      subject: 'Your Perception Audit (question 3 is the hard one)',
-      html: `
+export function POST(request: Request) {
+  return handleAuditSignup(request, {
+    pdfFile: 'perception-audit.pdf',
+    attachmentName: 'The Perception Audit.pdf',
+    campaign: 'perception-audit',
+    sourcePage: 'video/perception-audit',
+    subject: 'Your Perception Audit (question 3 is the hard one)',
+    html: ({ first, pdfUrl, email }) => `
         <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #333; background: #ffffff;">
           <div style="background-color: #0f3d2a; padding: 24px 40px; text-align: center;">
             <img src="${SITE_URL}/images/Rojas%20Photography%20Logo%2024.6.png" alt="Rojas Photography" style="height: 44px; width: auto;" />
@@ -78,26 +37,5 @@ export async function POST(request: Request) {
             Rojas Photography &middot; ${escapeHtml(POSTAL_ADDRESS)}
           </div>
         </div>`,
-    });
-    if (error) throw error;
-  } catch (err) {
-    console.error('Perception Audit email failed:', err);
-    return NextResponse.json({ error: "We couldn't send the audit just now. Please try again in a minute." }, { status: 500 });
-  }
-
-  // Join the newsletter through the normal signup path (welcome sequence included).
-  // Someone already subscribed gets a 409 there, which is fine: they still got the audit above.
-  try {
-    await subscribe(
-      new Request(new URL('/api/newsletter/subscribe', request.url), {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email, name, source_page: SOURCE_PAGE }),
-      }),
-    );
-  } catch (err) {
-    console.error('Perception Audit newsletter signup failed:', err);
-  }
-
-  return NextResponse.json({ success: true });
+  });
 }

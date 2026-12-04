@@ -5,7 +5,7 @@ import { MetadataRoute } from 'next';
 type Freq = 'weekly' | 'monthly';
 
 const pages: Array<[path: string, lastModified: string, changeFrequency: Freq, priority: number]> = [
-  ['', '2026-11-14', 'weekly', 1],
+  ['', '2026-12-03', 'weekly', 1],
   ['/premium-headshots', '2026-10-31', 'weekly', 0.9],
   ['/annual-headshot-programs', '2026-10-31', 'monthly', 0.9],
   ['/on-site-photography', '2026-10-31', 'weekly', 0.9],
@@ -17,6 +17,7 @@ const pages: Array<[path: string, lastModified: string, changeFrequency: Freq, p
   ['/about-rojas-photography', '2026-10-31', 'monthly', 0.7],
   ['/contact-quote', '2026-10-31', 'monthly', 0.7],
   ['/discovery-call', '2026-10-31', 'monthly', 0.7],
+  ['/first-impression-audit', '2026-12-03', 'monthly', 0.6],
   ['/newsletter', '2026-07-16', 'monthly', 0.5],
   ['/modesto-headshots', '2026-10-31', 'weekly', 1.0],
   ['/stockton-headshots', '2026-11-14', 'monthly', 0.8],
