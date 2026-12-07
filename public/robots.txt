@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /newsletter-admin
+Disallow: /delivery/
 Disallow: /*.json$
 Disallow: /*?*sort=
 
