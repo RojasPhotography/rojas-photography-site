@@ -163,6 +163,45 @@ export default function OnSitePhotographyPage() {
       </section>
 
       <main id="main-content">
+        {/* Proof at volume: one district, 80 staff, one consistent look */}
+        <section className="py-20 md:py-28 px-8 bg-[var(--color-bg-warm)]" aria-labelledby="volume-proof-heading">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <SectionReveal>
+              <Image
+                src="/images/headshots/merced-city-school-district-headshots-grid.jpg"
+                alt="Grid of 80 consistent staff headshots for Merced City School District, photographed on-site by Rojas Photography"
+                width={1080}
+                height={1350}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                className="w-full h-auto rounded-xl shadow-lg"
+              />
+            </SectionReveal>
+            <SectionReveal>
+              <p className="text-sm uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-4">
+                Merced City School District
+              </p>
+              <h2 id="volume-proof-heading" className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-6">
+                80 Staff Headshots. One Consistent Look.
+              </h2>
+              <div className="space-y-4 text-lg text-[var(--color-text-body)] leading-relaxed">
+                <p>
+                  Same lighting, same backdrop, same framing, across every role in the district. That&apos;s what a team headshot day should deliver: a directory that looks like one organization, not 80 different photo shoots.
+                </p>
+                <p>
+                  We coach every person individually, so volume never turns into an assembly line. Each face gets the same care, and the whole set lines up side by side.
+                </p>
+              </div>
+              <Link
+                href="#plan"
+                className="btn-primary px-8 py-3 text-base font-semibold rounded-full inline-block mt-8"
+              >
+                Plan a team headshot day
+              </Link>
+            </SectionReveal>
+          </div>
+        </section>
+
         {/* Plan Section - SB7: Who Gives Them a Plan */}
         <section className="py-20 md:py-28 px-8 bg-white">
           <div className="max-w-6xl mx-auto">
