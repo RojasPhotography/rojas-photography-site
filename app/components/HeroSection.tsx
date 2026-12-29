@@ -11,6 +11,8 @@ interface HeroSectionProps {
   children?: React.ReactNode;
   /** Render the small tag line as the page's <h1> (for keywords) and the large title as display text. */
   tagIsHeading?: boolean;
+  /** Keep the serif on the large title when tagIsHeading makes it a <p>. */
+  serifTitle?: boolean;
 }
 
 export default function HeroSection({
@@ -23,6 +25,7 @@ export default function HeroSection({
   objectPosition,
   children,
   tagIsHeading = false,
+  serifTitle = false,
 }: HeroSectionProps) {
   const heightClass = fullHeight ? 'min-h-screen' : 'min-h-[50vh]';
   const TagEl = tag && tagIsHeading ? 'h1' : 'p';
@@ -51,7 +54,7 @@ export default function HeroSection({
               {tag}
             </TagEl>
           )}
-          <TitleEl className="text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+          <TitleEl className={`${serifTitle ? 'font-[family-name:var(--font-heading)] ' : ''}text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight`}>
             {title}
           </TitleEl>
           {subtitle && (
@@ -80,7 +83,7 @@ export default function HeroSection({
             {tag}
           </TagEl>
         )}
-        <TitleEl className="text-4xl md:text-6xl mb-6 leading-tight">
+        <TitleEl className={`${serifTitle ? 'font-[family-name:var(--font-heading)] ' : ''}text-4xl md:text-6xl mb-6 leading-tight`}>
           {title}
         </TitleEl>
         {subtitle && (

@@ -4,49 +4,54 @@ import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import SectionReveal from '../components/SectionReveal';
-import ParallaxBand from '../components/ParallaxBand';
 import CTASection from '../components/CTASection';
+import BoothPlaybookForm from '../components/BoothPlaybookForm';
 import FAQSection from '../components/FAQSection';
 import SchemaScript from '../components/SchemaScript';
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from '../lib/schema';
 
 const faqs = [
   {
-    question: 'How does a headshot booth work at an event?',
+    question: 'How much does a headshot booth cost?',
     answer:
-      'We arrive before your event starts, set up a complete professional studio (lighting, backdrop, cameras), and your attendees flow through one at a time throughout the day. Each person gets a quick coached session — typically 5-10 minutes — and walks away with a professional headshot. All images are edited and delivered the same day via a private online gallery.',
+      "It starts at $2,500 for a half day, which is 4 hours. It's a flat rate, so you don't pay per person.",
   },
   {
-    question: 'How many people can you photograph per hour?',
-    answer:
-      'Typically 6-10 people per hour depending on the flow of your event and how much coaching each person needs. For large events, we recommend scheduling specific time slots to keep lines moving and avoid bottlenecks.',
+    question: 'Do people need to sign up for a time?',
+    answer: 'No. They come when they can.',
   },
   {
-    question: 'How is a headshot booth priced?',
+    question: 'Will there be a wait?',
     answer:
-      'Headshot booth pricing starts at $2,500 for a half day (4 hours) and $5,000 for a full day — we photograph every person who steps in front of the camera, with no per-head count to manage. Contact us with your event details and we\'ll confirm it in one email — no surprises.',
+      'Sometimes. Breaks and lunch are the busiest. Keeping the booth open during sessions helps a lot, and so does telling people early that they can stop by any time.',
+  },
+  {
+    question: 'How fast do people get their headshot?',
+    answer: "It's on their phone within minutes.",
   },
   {
     question: 'What kinds of events work well with a headshot booth?',
     answer:
-      'Corporate all-hands meetings, training days, conferences, expos, trade shows, association events, onboarding days, and any gathering where a large group needs professional headshots. If you have a lot of people in one place, a booth is the most efficient way to get everyone photographed.',
+      'Conferences, association meetings, expos, trade shows, training days and company events. If a lot of your people are in one place, a booth works well.',
   },
   {
-    question: 'What do you bring to the event?',
-    answer:
-      'Everything. We bring professional lighting rigs, quality backdrops, high-end cameras, and all necessary gear. We set up and break down completely — your venue just needs a reasonably sized space (roughly 10x10 feet) and access to power.',
+    question: 'What do you need from us?',
+    answer: 'A 10 by 12 foot space, power and WiFi. We bring the lighting, the backdrop and the cameras, and we set up and pack up.',
   },
   {
-    question: 'Do attendees get to see and select their photos?',
-    answer:
-      'For high-volume booth sessions, all images are edited and delivered to a shared gallery the same day, where attendees can download their photos. For smaller groups, on-site selection can be arranged — just let us know your preference when booking.',
+    question: 'What if someone hates having their photo taken?',
+    answer: "That's most people. We coach them the whole way.",
+  },
+  {
+    question: 'How early should we book?',
+    answer: 'At least two weeks before your event.',
   },
 ];
 
 export const metadata: Metadata = {
   title: 'Corporate Headshot Booth Modesto | Rojas Photography',
   description:
-    'Professional headshot booth for corporate events, expos and training days in Modesto & the Central Valley. Same-day gallery delivery at a flat half-day rate.',
+    'Headshot booth for conferences, expos and corporate events in Modesto, the Central Valley and across California. Headshots on phones within minutes.',
   robots: 'index, follow',
   alternates: {
     canonical: 'https://rojasphotography.net/headshot-booth',
@@ -54,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Headshot Booth for Corporate Events | Rojas Photography',
     description:
-      'A professional headshot booth for your expo, training day, or corporate event. We set up at your location and photograph attendees efficiently — everyone walks away with a great photo.',
+      "Give your attendees a headshot they'll use for years. People walk up, get coached and have their new headshot on their phone within minutes.",
     url: 'https://rojasphotography.net/headshot-booth',
     type: 'website',
     images: [
@@ -71,7 +76,7 @@ export default function HeadshotBoothPage() {
     <>
       <SchemaScript schema={generateServiceSchema({
         name: 'Headshot Booth for Corporate Events',
-        description: 'Professional headshot booth for expos, training days, and corporate events in Modesto and Central Valley. Flat half-day rate, same-day gallery.',
+        description: 'Professional headshot booth for conferences, expos and corporate events in Modesto, the Central Valley and across California. Flat rate, with headshots on phones within minutes.',
         url: 'https://rojasphotography.net/headshot-booth',
         image: 'https://rojasphotography.net/images/kaiser-bts-headshots.jpg',
       })} />
@@ -82,296 +87,266 @@ export default function HeadshotBoothPage() {
       ])} />
       <div className="min-h-screen bg-white">
 
-      {/* Hero - SB7: A Character */}
+      {/* Hero: the small tag line is the page's H1 so our keywords stay in it */}
       <HeroSection
-        image="/images/kaiser-bts-headshots.jpg"
-        title="A Headshot Booth That Keeps Your Event Moving."
-        tag="Headshot Booth | Modesto & Central Valley"
-        objectPosition="center 40%"
+        image="/images/kaiser-bts-headshots1.jpeg"
+        title="Give your attendees a headshot they'll use for years."
+        tag="Conference & Corporate Headshot Booth | Modesto, Central Valley & California"
+        tagIsHeading
+        serifTitle
+        objectPosition="35% center"
         fullHeight
       >
-        <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
-          We set up a complete professional studio at your expo, training day, or corporate event — and move your attendees through efficiently so everyone walks away with a great photo.
+        <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+          We bring a professional headshot booth to your conference. People walk up, get coached and have their new headshot on their phone within minutes.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
           <Link
             href="/contact-quote"
             className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
           >
-            Plan your headshot booth
+            Check your event date
           </Link>
-          <Link
-            href="/work/biltmore-los-angeles-headshots"
+          <a
+            href="#booth-playbook"
             className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
           >
-            See the Biltmore booth day
-          </Link>
+            Get the free playbook
+          </a>
         </div>
+        <p className="mt-6 text-white/80">No sign ups needed for your attendees.</p>
       </HeroSection>
-
-      {/* Problem - SB7: Has a Problem */}
-      <section className="py-16 md:py-20 px-8 bg-[var(--color-bg-warm)]">
-        <div className="max-w-4xl mx-auto">
-          <SectionReveal>
-            <h2 className="text-3xl md:text-4xl text-center text-[var(--color-text-dark)] mb-8">
-              Event Headshots Are Harder Than They Look
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8 text-[var(--color-text-body)] leading-relaxed">
-              <div>
-                <p className="mb-4">
-                  Long lines. Lighting that shifts from photo to photo. Attendees who skip the station because it looks like a hassle. Without a real plan for flow, the headshot table becomes the bottleneck of an otherwise great event.
-                </p>
-                <p className="mb-4">
-                  You planned this event to add value for your attendees. The headshot booth should be one of the things they thank you for.
-                </p>
-              </div>
-              <div>
-                <p className="mb-4">
-                  Or maybe you&apos;ve skipped headshots altogether, because coordinating studio sessions for everyone felt impossible — and your team left the event without a professional photo to show for it.
-                </p>
-                <p className="mb-4 font-semibold text-[var(--color-text-dark)]">
-                  Run well, a headshot booth is a highlight of the event. That&apos;s the only way we run them.
-                </p>
-              </div>
-            </div>
-          </SectionReveal>
-        </div>
-      </section>
-
-      {/* Guide - SB7: Meets a Guide */}
-      <section className="py-16 md:py-20 px-8 bg-white border-b border-gray-100">
-        <div className="max-w-4xl mx-auto">
-          <SectionReveal>
-            <div className="text-center">
-              <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-6">
-                We&apos;ve Run Booths at Events Across the Central Valley
-              </h2>
-              <div className="space-y-4 text-lg text-[var(--color-text-body)] leading-relaxed">
-                <p>
-                  We know what it takes to keep a headshot booth running smoothly at a busy event — when there&apos;s a line forming, a schedule to keep, and attendees who have three minutes before their next session. We&apos;ve been in that environment enough times to have it dialed in.
-                </p>
-                <p className="font-semibold text-[var(--color-text-dark)]">
-                  We&apos;re Alfonso and Niomi Rojas. We bring a complete professional studio to your event, coach each person quickly through posing and expression, and keep things moving without sacrificing the quality of the photo. Every attendee gets a real headshot — not a rushed snapshot.
-                </p>
-                <p>
-                  We come from corporate leadership ourselves, so we know how to work with marketing teams, CEOs, CFOs and the professionals who report to them. With 500+ professionals photographed across the Central Valley, we understand how events work and how to operate inside them without creating chaos.
-                </p>
-              </div>
-            </div>
-          </SectionReveal>
-        </div>
-      </section>
 
       <main id="main-content">
 
-        {/* Plan - SB7: Who Gives Them a Plan */}
+        {/* Problem */}
+        <section className="py-20 md:py-28 px-8 bg-[var(--color-bg-warm)]">
+          <div className="max-w-3xl mx-auto">
+            <SectionReveal>
+              <h2 className="text-3xl md:text-5xl text-[var(--color-text-dark)] mb-8">
+                You put months into this event. By Monday, most people have moved on.
+              </h2>
+              <div className="space-y-5 text-lg text-[var(--color-text-body)] leading-relaxed">
+                <p>
+                  The sessions were good and the room was full. Then everyone went home with a lanyard and a tote bag.
+                </p>
+                <p>
+                  Now your sponsors want to know what they got for their money. Your board wants to know if it was worth it. And your name is on it.
+                </p>
+                <p className="font-semibold text-[var(--color-text-dark)]">
+                  People gave you a full day of their time. Send them home with something they&apos;ll keep using.
+                </p>
+              </div>
+            </SectionReveal>
+          </div>
+        </section>
+
+        {/* Guide */}
         <section className="py-20 md:py-28 px-8 bg-white">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <SectionReveal>
+              <h2 className="text-3xl md:text-5xl text-[var(--color-text-dark)] mb-6">
+                You run the event. We&apos;ll take care of the booth.
+              </h2>
+              <div className="space-y-5 text-lg text-[var(--color-text-body)] leading-relaxed">
+                <p>
+                  We know a slow line or a bad photo comes back to you. So we keep things moving, and we coach every person who steps up, especially the ones who hate having their photo taken.
+                </p>
+                <p>
+                  We ran the headshot booth for the Triological Society at the Millennium Biltmore in Los Angeles. We photographed people during lunch and between sessions, and they had their photos on their phones during the event.
+                </p>
+                <p>
+                  Every booth is led by Alfonso and Niomi, with our team when the day calls for it.
+                </p>
+              </div>
+              <Link href="/work/biltmore-los-angeles-headshots" className="inline-block mt-8 font-semibold text-[var(--color-primary)] hover:underline">
+                See the Biltmore booth day &rarr;
+              </Link>
+            </SectionReveal>
+            <SectionReveal>
+              <div className="relative aspect-[8/5] rounded-xl overflow-hidden shadow-xl ring-1 ring-black/5">
+                <Image
+                  src="/images/work/triological-biltmore/biltmore-los-angeles-conference-headshots-collage.jpg"
+                  alt="Three conference headshots from our booth at the Millennium Biltmore Hotel in Los Angeles"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-4 text-[var(--color-text-muted)]">Headshots from the Biltmore, taken during the conference.</p>
+            </SectionReveal>
+          </div>
+        </section>
+
+        {/* Plan */}
+        <section className="py-20 md:py-28 px-8 bg-[var(--color-bg-warm)]">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
               <h2 className="text-3xl md:text-5xl text-center text-[var(--color-text-dark)] mb-16">
-                How It Works
+                Three steps. You stay focused on your event.
               </h2>
             </SectionReveal>
-            <div className="grid md:grid-cols-3 gap-8">
-              <SectionReveal>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-[var(--color-primary)] rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">1</div>
-                  <h3 className="text-xl text-[var(--color-text-dark)] mb-4">Book the Booth</h3>
-                  <p className="text-[var(--color-text-body)] leading-relaxed">
-                    Tell us your event date, location, expected attendance, and how many hours you need coverage. We&apos;ll send you a flat-rate quote and confirm everything well before the event.
-                  </p>
-                </div>
-              </SectionReveal>
-              <SectionReveal>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-[var(--color-primary)] rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">2</div>
-                  <h3 className="text-xl text-[var(--color-text-dark)] mb-4">We Set Up, You Focus on Your Event</h3>
-                  <p className="text-[var(--color-text-body)] leading-relaxed">
-                    We arrive early, set up the full studio, and are ready before your first attendee walks in. You don&apos;t manage a thing — we handle setup, flow, coaching, and breakdown completely.
-                  </p>
-                </div>
-              </SectionReveal>
-              <SectionReveal>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-[var(--color-primary)] rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">3</div>
-                  <h3 className="text-xl text-[var(--color-text-dark)] mb-4">Everyone Gets Their Photo</h3>
-                  <p className="text-[var(--color-text-body)] leading-relaxed">
-                    Attendees flow through, get coached quickly, and leave with confidence they got a great shot. Edited photos delivered the same day via a shared online gallery.
-                  </p>
-                </div>
-              </SectionReveal>
+            <ol className="grid md:grid-cols-3 gap-10">
+              {[
+                { title: 'Check your date', desc: 'Tell us when it is, where it is and about how many people you expect.' },
+                { title: 'Let people know', desc: 'Our free playbook has the emails, social post and stage announcement ready to send.' },
+                { title: 'Leave the booth to us', desc: 'People come when they can. We coach them, take their photo and send it to their phone within minutes.' },
+              ].map((step, i) => (
+                <li key={step.title} className="text-center">
+                  <SectionReveal>
+                    <div className="w-16 h-16 bg-[var(--color-primary)] rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-[family-name:var(--font-heading)]" aria-hidden="true">{i + 1}</div>
+                    <h3 className="text-2xl text-[var(--color-text-dark)] mb-3">{step.title}</h3>
+                    <p className="text-lg text-[var(--color-text-body)] leading-relaxed max-w-sm mx-auto">{step.desc}</p>
+                  </SectionReveal>
+                </li>
+              ))}
+            </ol>
+            <div className="text-center mt-14">
+              <Link href="/contact-quote" className="btn-primary px-10 py-4 text-lg font-semibold rounded-full inline-block">
+                Check your event date
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* Early CTA */}
-        <ParallaxBand image="/images/kaiser-bts-headshots.jpg" overlayOpacity={72}>
-          <SectionReveal>
-            <p className="text-white text-2xl md:text-3xl mb-6 leading-relaxed font-[family-name:var(--font-heading)]">
-              Make professional headshots the highlight of your next event.
-            </p>
-            <Link
-                href="/contact-quote"
-                className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
-              >
-                Plan your headshot booth
-              </Link>
-          </SectionReveal>
-        </ParallaxBand>
-
-        {/* Gallery */}
-        <section className="py-20 px-8 bg-white">
+        {/* Success */}
+        <section className="py-20 md:py-28 px-8 bg-white">
           <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 className="text-3xl md:text-4xl text-center mb-12 text-[var(--color-text-dark)]">
-                See It in Action
+              <h2 className="text-3xl md:text-5xl text-[var(--color-text-dark)] mb-12">
+                Everyone goes home with something good
               </h2>
             </SectionReveal>
-            <div className="grid md:grid-cols-3 gap-4">
-              {[
-                { src: '/images/kaiser-bts-headshots.jpg', alt: 'Behind the scenes at Kaiser on-site headshot booth', objectPosition: 'center 40%' },
-                { src: '/images/comcast-livermore-booth-bts.jpg', alt: 'Headshot booth behind the scenes at a Comcast office in Livermore, CA', objectPosition: 'center 30%' },
-                { src: '/images/bb-individual-headshot-session.jpg', alt: 'Individual headshot session at corporate event', objectPosition: 'center 30%' },
-              ].map((img) => (
-                <SectionReveal key={img.src} className="img-hover-zoom rounded-xl overflow-hidden h-80 relative">
-                  <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" style={{ objectPosition: img.objectPosition }} />
+            <div className="grid lg:grid-cols-[1fr_22rem] gap-12 lg:gap-16 items-start">
+              <div>
+                <SectionReveal>
+                  <dl className="divide-y divide-gray-200 border-y border-gray-200">
+                    {[
+                      { who: 'Your attendees', what: "Get a headshot they like, even if they've been putting it off for years." },
+                      { who: 'Your sponsor', what: 'Gets their logo next to a photo people will keep using.' },
+                      { who: 'You', what: 'Get something to show your board, and a reason for people to come back next year.' },
+                    ].map((row) => (
+                      <div key={row.who} className="py-6 grid sm:grid-cols-[12rem_1fr] gap-2 sm:gap-6">
+                        <dt className="text-2xl text-[var(--color-primary)] font-[family-name:var(--font-heading)]">{row.who}</dt>
+                        <dd className="text-lg text-[var(--color-text-body)] leading-relaxed">{row.what}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </SectionReveal>
-              ))}
+                <SectionReveal>
+                  <h3 className="text-2xl text-[var(--color-text-dark)] mt-12 mb-6">What each person gets</h3>
+                  <ul className="space-y-4">
+                    {[
+                      'Coaching the whole way through',
+                      'Studio lighting and a professional photographer',
+                      'A retouched headshot on their phone within minutes',
+                      'A private gallery, with the option to buy more photos',
+                      'The right to use their photo on LinkedIn, business cards and websites',
+                    ].map((item) => (
+                      <li key={item} className="flex gap-4 text-lg text-[var(--color-text-body)]">
+                        <CheckCircle2 size={22} className="text-[var(--color-primary)] flex-shrink-0 mt-1" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </SectionReveal>
+              </div>
+              <SectionReveal>
+                <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-xl ring-1 ring-black/5">
+                  <Image
+                    src="/images/comcast-livermore-booth-bts.jpg"
+                    alt="Headshot booth behind the scenes at a Comcast office in Livermore, CA"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 352px"
+                    className="object-cover"
+                    style={{ objectPosition: 'center 25%' }}
+                  />
+                </div>
+                <p className="mt-4 text-[var(--color-text-muted)]">Our booth at a Comcast office in Livermore.</p>
+              </SectionReveal>
             </div>
           </div>
         </section>
 
-        {/* What's Included */}
-        <section className="py-20 px-8 bg-[var(--color-bg-warm)]">
-          <div className="max-w-4xl mx-auto">
-            <SectionReveal>
-              <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-16 text-center">What&apos;s Included</h2>
-            </SectionReveal>
-            <div className="grid md:grid-cols-2 gap-10 mb-16">
-              {[
-                { title: 'Complete Studio Setup at Your Venue', desc: 'We bring professional lighting, backdrops, and cameras. All you need is a 10x10 space and access to power — we handle everything else.' },
-                { title: 'Individual Coaching for Every Attendee', desc: 'Every person gets real-time guidance on posing and expression — even in a fast-moving booth format. No one just stands there guessing.' },
-                { title: 'Self-Scheduling & Smooth Flow', desc: 'Attendees book their own time through an online calendar we set up and manage — reminders and confirmations included — so the day runs on schedule and no one on your team has to coordinate a thing.' },
-                { title: 'Consistent Results Across Your Group', desc: 'Same lighting, same backdrop, same quality from the first person to the last. Your team looks cohesive across every photo.' },
-                { title: 'Full Setup & Breakdown', desc: 'We arrive early, set up before your event starts, and break down completely when we\'re done. Zero logistics on your end.' },
-                { title: 'Delivered Same Day', desc: 'All edited photos delivered via a shared private gallery the same day — attendees can download their images immediately for LinkedIn, directories, and marketing.' },
-              ].map((item) => (
-                <SectionReveal key={item.title}>
-                  <div className="flex gap-4">
-                    <CheckCircle2 size={22} className="text-[var(--color-primary)] flex-shrink-0 mt-1" aria-hidden="true" />
-                    <div>
-                      <h3 className="text-[var(--color-text-dark)] mb-2">{item.title}</h3>
-                      <p className="text-[var(--color-text-body)] text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                </SectionReveal>
-              ))}
-            </div>
-
-            <SectionReveal>
-              <div className="bg-white p-8 rounded-xl border border-gray-100 max-w-sm mx-auto text-center shadow-sm">
-                <h3 className="text-2xl text-[var(--color-primary)] mb-4">Pricing</h3>
-                <p className="text-[var(--color-text-body)] mb-2">A half day (4 hours) starts at $2,500; a full day is $5,000 — unlimited people. See the full <a href="/headshot-booth-cost" className="text-[var(--color-primary)] hover:underline">headshot booth cost guide</a>.</p>
-                <p className="text-[var(--color-text-muted)] text-sm mb-6">Custom quote based on event length and attendance.</p>
-                <Link
-                  href="/contact-quote"
-                  className="btn-primary px-8 py-3 text-base font-semibold rounded-full inline-block"
-                >
-                  Plan your headshot booth
-                </Link>
-              </div>
-            </SectionReveal>
-
-            <SectionReveal>
-              <p className="text-center text-[var(--color-text-body)] mt-10 max-w-2xl mx-auto">
-                A booth is built for <strong className="text-[var(--color-text-dark)]">speed and volume</strong> — moving a large group through efficiently. If you&rsquo;d rather each person get an unhurried, individually coached session, that&rsquo;s our <Link href="/annual-headshot-programs" className="text-[var(--color-primary)] hover:underline">coached team days &rarr;</Link>
-              </p>
-            </SectionReveal>
-            <SectionReveal>
-              <p className="text-center text-[var(--color-text-body)] mt-4 max-w-2xl mx-auto">
-                Running the booth as part of a bigger day? We also provide <Link href="/event-photography" className="text-[var(--color-primary)] hover:underline">corporate event photography in Modesto and the Central Valley</Link> and <Link href="/conference-photography" className="text-[var(--color-primary)] hover:underline">multi-photographer conference coverage</Link>. Need something quicker for a packed program? See our <Link href="/work/biltmore-los-angeles-headshots" className="text-[var(--color-primary)] hover:underline">lunch-window conference headshots at the Millennium Biltmore in Los Angeles</Link>.
-              </p>
-            </SectionReveal>
-          </div>
-        </section>
-
-        {/* Stakes - SB7: Helps Avoid Failure */}
-        <section className="py-16 px-8 bg-white border-y border-gray-100">
-          <div className="max-w-4xl mx-auto text-center">
-            <SectionReveal>
-              <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-6">
-                A Poorly Run Booth Reflects on Your Event
-              </h2>
-              <div className="text-lg text-[var(--color-text-body)] leading-relaxed space-y-4">
-                <p>
-                  When the headshot station runs slow or the photos aren&apos;t ones people actually use, attendees remember — it becomes the thing they mention when they talk about the event.
-                </p>
-                <p>
-                  And the people who skip it entirely? They leave without a professional headshot they needed, and your event missed an opportunity to deliver real value.
-                </p>
-                <p className="font-semibold text-[var(--color-text-dark)]">
-                  You put work into this event. The headshot booth should add to it — not take away from it.
-                </p>
-              </div>
-            </SectionReveal>
-          </div>
-        </section>
-
-        {/* Success - SB7: Ends in Success */}
-        <section className="py-16 px-8 bg-[var(--color-bg-warm)]">
-          <div className="max-w-4xl mx-auto text-center">
-            <SectionReveal>
-              <h2 className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-6">
-                The Booth People Thank You For
-              </h2>
-              <p className="text-lg text-[var(--color-text-body)] leading-relaxed max-w-3xl mx-auto">
-                Now picture your event instead: a steady line that never stalls, every attendee walking away
-                with a professional headshot already on their phone, and sponsors watching their branded booth
-                become the busiest corner of the expo floor. Next year, people ask if the booth is coming back.
-              </p>
-            </SectionReveal>
-          </div>
-        </section>
-
-        {/* CTA After Stakes */}
-        <section className="py-16 px-8 bg-[var(--color-primary-dark)] text-white">
+        {/* Sponsor */}
+        <section
+          className="py-20 md:py-28 px-8 text-white"
+          style={{ background: 'radial-gradient(ellipse at top, rgba(255,255,255,0.12), transparent 60%), linear-gradient(160deg, var(--color-primary), var(--color-primary-dark))' }}
+        >
           <div className="max-w-3xl mx-auto text-center">
             <SectionReveal>
-              <h2 className="text-3xl md:text-4xl mb-4">
-                Ready to Add a Headshot Booth to Your Event?
-              </h2>
-              <p className="text-lg mb-8 text-white/90">
-                Tell us about your event and we&apos;ll send you a flat-rate quote. No surprises, no packages — just a clear price for the coverage you need.
+              <h2 className="text-3xl md:text-5xl text-white mb-6">Let a sponsor cover it.</h2>
+              <p className="text-lg md:text-xl text-white/90 leading-relaxed">
+                Most sponsor logos end up on a banner people walk past. This one goes on the headshot galleries, next to a photo people will use for years. Your attendees get a headshot, your sponsor gets remembered and your budget stays where it is.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/contact-quote"
-                  className="bg-white text-[var(--color-primary-dark)] hover:bg-gray-100 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
-                >
-                  Plan your headshot booth
-                </Link>
-                <Link
-                  href="/work/biltmore-los-angeles-headshots"
-                  className="border-2 border-white/40 text-white hover:bg-white/10 px-10 py-4 text-lg font-semibold rounded-full transition-all inline-block"
-                >
-                  See the Biltmore booth day
-                </Link>
-              </div>
+              <p className="mt-10 text-white/90">
+                Have a booth at a show?{' '}
+                <a href="/booth-traffic-playbook.pdf" target="_blank" rel="noopener" className="font-semibold text-white underline underline-offset-4 hover:no-underline">
+                  Get the Booth Traffic Playbook (PDF)
+                </a>
+              </p>
             </SectionReveal>
           </div>
         </section>
 
-        {/* FAQ */}
-        <FAQSection
-          faqs={faqs}
-          heading="Headshot Booth Questions"
-        />
+        {/* Free playbook */}
+        <section id="booth-playbook" className="py-20 md:py-28 px-8 bg-[var(--color-bg-warm)] scroll-mt-20" aria-labelledby="booth-playbook-heading">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_26rem] gap-12 lg:gap-16 items-center">
+            <SectionReveal>
+              <div className="grid sm:grid-cols-[13rem_1fr] gap-10 items-center">
+                <Image
+                  src="/images/headshot-booth-playbook-cover.jpg"
+                  alt="First page of The Headshot Booth Playbook"
+                  width={1224}
+                  height={1584}
+                  sizes="208px"
+                  className="w-52 h-auto rounded-lg shadow-xl ring-1 ring-black/5 mx-auto"
+                />
+                <div>
+                  <p className="font-semibold text-[var(--color-primary)] mb-3">Free for event organizers</p>
+                  <h2 id="booth-playbook-heading" className="text-3xl md:text-4xl text-[var(--color-text-dark)] mb-5">
+                    Get the Headshot Booth Playbook
+                  </h2>
+                  <p className="text-lg text-[var(--color-text-body)] leading-relaxed">
+                    Three pages you can use right away. You get a planning checklist, emails and posts you can copy, and an email to send a sponsor. Add your event details and hit send.
+                  </p>
+                </div>
+              </div>
+            </SectionReveal>
+            <BoothPlaybookForm />
+          </div>
+        </section>
 
+        {/* Questions */}
+        <FAQSection faqs={faqs} heading="Headshot Booth Questions" />
+
+        {/* Price and related services */}
+        <section className="pb-20 px-8 bg-white">
+          <div className="max-w-3xl mx-auto text-center space-y-5 text-lg text-[var(--color-text-body)] leading-relaxed">
+            <p className="text-2xl md:text-3xl text-[var(--color-text-dark)] font-[family-name:var(--font-heading)]">
+              Starts at $2,500 for a half day.
+            </p>
+            <p>
+              See the full <Link href="/headshot-booth-cost" className="text-[var(--color-primary)] hover:underline">headshot booth cost guide</Link>. Want more time with each person? Look at our <Link href="/annual-headshot-programs" className="text-[var(--color-primary)] hover:underline">coached team headshot days</Link>.
+            </p>
+            <p>
+              Need the rest of your event covered too? We also do <Link href="/event-photography" className="text-[var(--color-primary)] hover:underline">corporate event photography in Modesto and the Central Valley</Link> and <Link href="/conference-photography" className="text-[var(--color-primary)] hover:underline">conference photography across California</Link>.
+            </p>
+          </div>
+        </section>
+
+        {/* Final call to action */}
         <CTASection
-          heading="Let&apos;s Talk About Your Event"
-          subheading="Tell us your event size and format, and we&apos;ll help you figure out exactly what you need. You&apos;ll hear back within 24 hours."
+          heading="Let's see if your date is open."
+          subheading="Tell us a little about your event. You'll hear back within 24 hours."
           primaryHref="/contact-quote"
-          primaryLabel="Plan your headshot booth"
+          primaryLabel="Check your event date"
+          note={
+            <>
+              Still planning?{' '}
+              <a href="#booth-playbook" className="text-white underline underline-offset-4 hover:no-underline">Get the free playbook</a>
+            </>
+          }
         />
 
       </main>
