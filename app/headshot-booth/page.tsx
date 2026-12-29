@@ -303,7 +303,7 @@ export default function HeadshotBoothPage() {
               <div className="grid sm:grid-cols-[13rem_1fr] gap-10 items-center">
                 <Image
                   src="/images/headshot-booth-playbook-cover.jpg"
-                  alt="First page of The Headshot Booth Playbook"
+                  alt="The Headshot Booth Playbook, with the inside blurred out"
                   width={1224}
                   height={1584}
                   sizes="208px"
