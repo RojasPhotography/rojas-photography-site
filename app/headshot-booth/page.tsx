@@ -6,6 +6,7 @@ import HeroSection from '../components/HeroSection';
 import SectionReveal from '../components/SectionReveal';
 import CTASection from '../components/CTASection';
 import BoothPlaybookForm from '../components/BoothPlaybookForm';
+import BoothTrafficForm from '../components/BoothTrafficForm';
 import FAQSection from '../components/FAQSection';
 import SchemaScript from '../components/SchemaScript';
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from '../lib/schema';
@@ -279,12 +280,18 @@ export default function HeadshotBoothPage() {
               <p className="text-lg md:text-xl text-white/90 leading-relaxed">
                 Most sponsor logos end up on a banner people walk past. This one goes on the headshot galleries, next to a photo people will use for years. Your attendees get a headshot, your sponsor gets remembered and your budget stays where it is.
               </p>
-              <p className="mt-10 text-white/90">
-                Have a booth at a show?{' '}
-                <a href="/booth-traffic-playbook.pdf" target="_blank" rel="noopener" className="font-semibold text-white underline underline-offset-4 hover:no-underline">
-                  Get the Booth Traffic Playbook (PDF)
-                </a>
-              </p>
+              <details className="mt-10">
+                <summary className="cursor-pointer text-lg text-white/90">
+                  Have a booth at a show?{' '}
+                  <span className="font-semibold text-white underline underline-offset-4">Get the Booth Traffic Playbook</span>
+                </summary>
+                <div className="mt-8 max-w-md mx-auto text-left">
+                  <p className="text-white/90 leading-relaxed mb-6 text-center">
+                    A free one page guide on using headshots to bring people to your booth. We&apos;ll email it to you.
+                  </p>
+                  <BoothTrafficForm />
+                </div>
+              </details>
             </SectionReveal>
           </div>
         </section>
